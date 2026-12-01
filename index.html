@@ -340,7 +340,7 @@ tailwind.config = { theme: { extend: {
         </div></div>
       <div><label class="lbl">Bio Singkat / Link Portofolio</label><textarea id="loginBio" rows="2" class="inp" placeholder="Ceritakan pengalaman singkat atau tautan hasil karyamu..."></textarea></div>
       <div class="pt-2 flex flex-col sm:flex-row items-center gap-2.5">
-        <button type="button" onclick="fillDemoStudentLogin()" class="w-full sm:w-auto px-4 py-3 rounded-xl border border-slate-200 hover:bg-slate-50 text-xs font-bold">Isi Contoh Mahasiswa</button>
+        <button type="button" onclick="logoutStudent()" class="w-full sm:w-auto px-4 py-3 rounded-xl border border-slate-200 hover:bg-slate-50 text-xs font-bold flex items-center justify-center gap-1.5"><i class="ph-bold ph-sign-out text-sm"></i>Logout</button>
         <button type="submit" class="w-full flex-1 py-3.5 px-5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-sm font-bold shadow-lg shadow-brand-600/25 flex items-center justify-center gap-2"><i class="ph-bold ph-sign-in text-lg"></i>Masuk &amp; Simpan Profil Awal</button>
       </div>
     </form>
@@ -731,29 +731,50 @@ const gigsData = [
 ];
 
 const studentState = {
-  profile: {
-    name: "Muhammad Riffat Fadhilah", nim: "2640040215", campus: "Universitas Indonesia - Sistem Informasi",
-    semester: "Semester 2", wa: "081288990011",
-    skills: ["Input Data", "Transkrip Rekaman Suara", "Desain Konten Sederhana"],
-    bio: "Mahasiswa perantau teliti & terbiasa mengolah data Excel, transkrip wawancara, serta desain Canva."
-  },
-  totalEarnings: 425000,
-  activeGigs: [
-    { id: 9001, gigId: 3, title: "Desain 3 Slide Carousel Promo Instagram", umkm: "Thrift Corner Kukusan",
-      category: "Desain Konten Sederhana", duration: 2, reward: 120000, status: "working" }
-  ],
-  completedGigs: [
-    { id: 8001, title: "Input Data Penjualan Mingguan", umkm: "Kopi Margonda", category: "Input Data", reward: 150000, date: "3 hari lalu",
-      fileName: "Rekap_Penjualan_Final.xlsx", fileSize: "84.2 KB", studentNote: "Seluruh 120 baris sudah divalidasi dan dicek ulang.",
-      umkmRatingToStudent: 5, qualityScore: 5.0, qualityBreakdown: "Format file sesuai, catatan lengkap, kategori cocok.",
-      umkmReview: "Rapi dan teliti, tidak ada salah input sama sekali!", studentRatingToUmkm: 5, ratedByStudent: true },
-    { id: 8002, title: "Transkrip Wawancara Pelanggan Kafe", umkm: "Roti Bakar Pak Jaya", category: "Transkrip Rekaman Suara", reward: 275000, date: "1 minggu lalu",
-      fileName: "Transkrip_Verbatim.docx", fileSize: "212 KB", studentNote: "Lengkap dengan penanda waktu tiap pergantian pembicara.",
-      umkmRatingToStudent: 5, qualityScore: 5.0, qualityBreakdown: "Format file sesuai, catatan lengkap, kategori cocok.",
-      umkmReview: "Transkrip sangat akurat dan cepat selesai. Terima kasih!", studentRatingToUmkm: 0, ratedByStudent: false }
-  ]
+  profile: { name: "", nim: "", campus: "", semester: "", wa: "", skills: [], bio: "" },
+  totalEarnings: 0,
+  activeGigs: [],
+  completedGigs: []
 };
+function resetStudentData() {
+  studentState.profile = { name: "", nim: "", campus: "", semester: "", wa: "", skills: [], bio: "" };
+  studentState.totalEarnings = 0; studentState.activeGigs = []; studentState.completedGigs = [];
+}
 const filterState = { search: "", duration: "all", sort: "newest", category: "all" };
+
+// ---- Penyimpanan data (localStorage) & review otomatis UMKM ----
+const STORE_KEY = "gigsKampusState_v1";
+let sessionReady = false;               // true setelah login / data berhasil dipulihkan
+const reviewTimers = new Set();
+const REVIEW_DELAY_MS = 12000;          // lama "menunggu feedback UMKM" sebelum disetujui otomatis
+
+function saveState() {
+  if (!sessionReady) return;
+  try {
+    localStorage.setItem(STORE_KEY, JSON.stringify({
+      profile: studentState.profile, totalEarnings: studentState.totalEarnings,
+      activeGigs: studentState.activeGigs, completedGigs: studentState.completedGigs
+    }));
+  } catch (e) {}
+}
+function loadState() {
+  try {
+    const s = JSON.parse(localStorage.getItem(STORE_KEY) || "null");
+    if (!s || !s.profile || !s.profile.name) return false;
+    Object.assign(studentState, {
+      profile: s.profile, totalEarnings: s.totalEarnings ?? 0,
+      activeGigs: s.activeGigs || [], completedGigs: s.completedGigs || []
+    });
+    return true;
+  } catch (e) { return false; }
+}
+function scheduleReviews() {
+  studentState.activeGigs.filter(g => g.status === "submitted" && !reviewTimers.has(g.id)).forEach(g => {
+    reviewTimers.add(g.id);
+    const wait = Math.max(0, (g.submittedAt || Date.now()) + REVIEW_DELAY_MS - Date.now());
+    setTimeout(() => { reviewTimers.delete(g.id); approveWorkAsUmkm(g.id); }, wait);
+  });
+}
 
 // ==========================================
 // 2. UTILITAS
@@ -796,21 +817,25 @@ function openLoginModal() {
   document.querySelectorAll(".login-skill-cb").forEach(cb => cb.checked = (p.skills || []).includes(cb.value));
   showModal("loginOnboardingModal");
 }
-function fillDemoStudentLogin() {
-  $("loginFullName").value = "Muhammad Riffat Fadhilah"; $("loginNim").value = "2640040215";
-  $("loginCampus").value = "Universitas Indonesia - Sistem Informasi"; $("loginSemester").value = "Semester 2";
-  $("loginWhatsapp").value = "081288990011";
-  $("loginBio").value = "Mahasiswa perantau teliti & terbiasa mengolah data Excel, transkrip wawancara, serta desain Canva.";
-  document.querySelectorAll(".login-skill-cb").forEach(cb => cb.checked = ["Input Data", "Transkrip Rekaman Suara", "Desain Konten Sederhana"].includes(cb.value));
+function logoutStudent() {
+  sessionReady = false;
+  try { localStorage.removeItem(STORE_KEY); } catch (e) {}
+  resetStudentData();
+  $("loginProfileForm").reset();
+  toggleEditProfilePanel(false);
+  syncProfileUI(); renderGigs(); renderStudentDashboard();
+  showToast("Berhasil Logout", "Data akun dikosongkan. Silakan masuk kembali.", "info");
 }
 $("loginProfileForm").addEventListener("submit", e => {
   e.preventDefault();
   const skills = [...document.querySelectorAll(".login-skill-cb:checked")].map(c => c.value);
   if (!skills.length) { showToast("Pilih Keahlian", "Pilih minimal 1 keahlian utama.", "info"); return; }
+  if (studentState.profile.nim && studentState.profile.nim !== $("loginNim").value.trim()) resetStudentData();
   Object.assign(studentState.profile, {
     name: $("loginFullName").value.trim(), nim: $("loginNim").value.trim(), campus: $("loginCampus").value.trim(),
     semester: $("loginSemester").value, wa: $("loginWhatsapp").value.trim(), skills, bio: $("loginBio").value.trim()
   });
+  sessionReady = true;
   hideModal("loginOnboardingModal");
   syncProfileUI();
   goToDashboardTop();
@@ -820,8 +845,8 @@ $("loginProfileForm").addEventListener("submit", e => {
 function syncProfileUI() {
   const p = studentState.profile;
   $("profileAvatarInitials").textContent = initialsOf(p.name);
-  $("profileDisplayName").textContent = p.name || "-";
-  $("profileDisplayCampus").textContent = `${p.campus || "-"} (${p.semester || "-"})`;
+  $("profileDisplayName").textContent = p.name || "Belum masuk";
+  $("profileDisplayCampus").textContent = p.name ? `${p.campus || "-"} (${p.semester || "-"})` : "Silakan masuk untuk memulai";
   $("profileDisplayNim").textContent = p.nim || "-";
   $("profileDisplayWa").textContent = p.wa || "-";
   $("profileDisplaySkills").innerHTML = skillChips(p.skills);
@@ -829,6 +854,7 @@ function syncProfileUI() {
   const scores = studentState.completedGigs.map(c => Number(c.qualityScore || c.umkmRatingToStudent || 5));
   const avg = scores.length ? scores.reduce((a, b) => a + b, 0) / scores.length : 0;
   $("profileAvgQualityRating").textContent = scores.length ? `${avg.toFixed(1)} / 5.0` : "Belum ada rating";
+  saveState();
 }
 function toggleEditProfilePanel(force) {
   const panel = $("editProfilePanel");
@@ -995,16 +1021,17 @@ function handleSubmitWorkFile(event, gigId) {
   if (!fileInput.files || !fileInput.files.length) { showToast("Pilih File Hasil Pekerjaan", "Silakan unggah file hasil pekerjaanmu terlebih dahulu.", "info"); return; }
   const file = fileInput.files[0];
   gig.status = "submitted"; gig.revisionMessage = "";
+  gig.submittedAt = Date.now();
   gig.submittedFile = { name: file.name, size: formatFileSize(file.size), sizeBytes: file.size || 50000, type: file.type || "Dokumen Digital" };
   gig.submittedNote = noteInput.value.trim() || "Hasil pekerjaan telah selesai dikerjakan sesuai instruksi.";
   renderStudentDashboard();
+  scheduleReviews();
   showToast("File Hasil Kerja Terkirim!", `File "${file.name}" dikirim ke ${gig.umkm}. Dana ${formatRupiah(gig.reward)} cair setelah UMKM menyetujui.`, "info");
 }
 function approveWorkAsUmkm(gigId) {
   const idx = studentState.activeGigs.findIndex(g => g.id === gigId); if (idx === -1) return;
   const gig = studentState.activeGigs[idx];
-  const fb = $(`umkmFeedbackInput_${gigId}`);
-  const feedback = fb && fb.value.trim() ? fb.value.trim() : "Hasil pekerjaan rapi, lengkap, dan sesuai instruksi! Terima kasih banyak.";
+  const feedback = "Hasil pekerjaan rapi, lengkap, dan sesuai instruksi! Terima kasih banyak.";
   const q = evaluateWorkQualityScore(gig, gig.submittedFile, gig.submittedNote);
   studentState.activeGigs.splice(idx, 1);
   studentState.totalEarnings += gig.reward;
@@ -1016,14 +1043,6 @@ function approveWorkAsUmkm(gigId) {
   });
   syncProfileUI(); renderGigs(); renderStudentDashboard();
   showToast(`Disetujui (Skor ${q.score.toFixed(1)}/5.0) & Dana Cair!`, `${gig.umkm} menyetujui hasil kerjamu. Bayaran bersih ${formatRupiah(gig.reward)} masuk ke saldomu!`);
-}
-function requestRevisionAsUmkm(gigId) {
-  const gig = studentState.activeGigs.find(g => g.id === gigId); if (!gig) return;
-  const fb = $(`umkmFeedbackInput_${gigId}`);
-  gig.revisionMessage = fb && fb.value.trim() ? fb.value.trim() : "Mohon sesuaikan kembali beberapa bagian hasil pekerjaan sesuai catatan awal.";
-  gig.status = "working";
-  renderStudentDashboard();
-  showToast("Permintaan Revisi Dikirim", `${gig.umkm} meminta penyesuaian. Dana Escrow tetap aman hingga hasil disetujui.`, "info");
 }
 
 function renderStudentDashboard() {
@@ -1059,7 +1078,7 @@ function renderStudentDashboard() {
       </div>` : `
       <div class="p-4 sm:p-5 rounded-2xl border border-amber-300 bg-amber-50/40 space-y-4">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-          <div><div class="flex flex-wrap items-center gap-2 mb-1"><span class="px-2.5 py-0.5 rounded-md bg-amber-500 text-white text-[11px] font-bold flex items-center gap-1"><i class="ph-bold ph-hourglass-medium"></i>Tahap 2: Menunggu Review UMKM</span><span class="text-xs text-slate-500">${esc(item.umkm)}</span></div>
+          <div><div class="flex flex-wrap items-center gap-2 mb-1"><span class="px-2.5 py-0.5 rounded-md bg-amber-500 text-white text-[11px] font-bold flex items-center gap-1"><i class="ph-bold ph-hourglass-medium"></i>Tahap 2: Menunggu Feedback UMKM</span><span class="text-xs text-slate-500">${esc(item.umkm)}</span></div>
             <h4 class="font-display font-bold text-base">${esc(item.title)}</h4></div>
           <div class="sm:text-right"><span class="block text-[10px] font-bold uppercase text-amber-700">Menunggu Persetujuan</span><span class="font-display font-extrabold text-base">${formatRupiah(item.reward)}</span></div>
         </div>
@@ -1068,15 +1087,7 @@ function renderStudentDashboard() {
             <div><p class="text-xs font-bold">${esc(item.submittedFile.name)} <span class="font-normal text-slate-400">(${esc(item.submittedFile.size)})</span></p><p class="text-[11px] text-slate-500 italic">"${esc(item.submittedNote)}"</p></div></div>
           <span class="text-[11px] font-semibold text-brand-700 bg-brand-50 px-2.5 py-1 rounded-lg shrink-0">Terkirim</span>
         </div>
-        <div class="p-4 rounded-xl bg-slate-900 text-white space-y-3">
-          <div class="flex items-center justify-between"><span class="text-[11px] font-bold uppercase tracking-wider text-brand-300 flex items-center gap-1.5"><i class="ph-fill ph-storefront"></i>Simulasi Panel Review Pemberi Kerja (${esc(item.umkm)})</span><span class="text-[10px] px-2 py-0.5 rounded bg-slate-800 text-slate-300">Demo Interaktif</span></div>
-          <p class="text-xs text-slate-300">Periksa file hasil kerja di atas. Jika sudah cocok, berikan feedback dan setujui agar dana Escrow ditransfer ke mahasiswa.</p>
-          <input type="text" id="umkmFeedbackInput_${item.id}" value="Hasil pekerjaan rapi, lengkap, dan sesuai instruksi! Terima kasih banyak." class="w-full px-3.5 py-2 rounded-xl bg-slate-800 border border-slate-700 text-xs text-white focus:outline-none focus:border-brand-400">
-          <div class="flex flex-col sm:flex-row gap-2 pt-1">
-            <button type="button" onclick="requestRevisionAsUmkm(${item.id})" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold">Minta Revisi</button>
-            <button type="button" onclick="approveWorkAsUmkm(${item.id})" class="flex-1 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold flex items-center justify-center gap-1.5"><i class="ph-bold ph-check-circle text-base"></i>Setujui Hasil &amp; Transfer ${formatRupiah(item.reward)}</button>
-          </div>
-        </div>
+        <p class="text-xs text-amber-800 flex items-center gap-2"><i class="ph-bold ph-spinner-gap animate-spin"></i>Hasil kerjamu sedang diperiksa ${esc(item.umkm)}. Dana Escrow cair otomatis setelah disetujui.</p>
       </div>`).join("");
   }
 
@@ -1107,6 +1118,7 @@ function renderStudentDashboard() {
         </div>
       </div></div>`;
   }).join("");
+  if (!studentState.completedGigs.length) $("completedPortfolioList").innerHTML = `<div class="p-5 rounded-xl bg-slate-50 border border-slate-200/80 text-center text-xs sm:text-sm text-slate-500">Belum ada portofolio. Selesaikan tugas pertamamu untuk mengisinya.</div>`;
   syncProfileUI();
 }
 
@@ -1183,7 +1195,11 @@ document.querySelectorAll(".mobile-nav-link").forEach(l => l.addEventListener("c
 // 8. INISIALISASI
 // ==========================================
 window.addEventListener("DOMContentLoaded", () => {
-  syncProfileUI(); renderGigs(); renderStudentDashboard(); updateCategoryButtons(); openLoginModal();
+  const restored = loadState();
+  sessionReady = restored;
+  syncProfileUI(); renderGigs(); renderStudentDashboard(); updateCategoryButtons();
+  scheduleReviews();
+  if (!restored) openLoginModal();
 });
 
 // ==========================================
