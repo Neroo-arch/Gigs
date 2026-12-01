@@ -1,0 +1,1295 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gigs Kampus — Tugas Digital 1–3 Jam dari Kos, Bayaran Penuh Tanpa Potongan</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&family=Fraunces:opsz,wght@9..144,500;600;700&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/@phosphor-icons/web"></script>
+<script>
+tailwind.config = { theme: { extend: {
+  fontFamily: { sans: ['Inter','sans-serif'], display: ['Plus Jakarta Sans','sans-serif'] },
+  colors: { brand: { 50:'#eff6ff',100:'#dbeafe',200:'#bfdbfe',300:'#93c5fd',400:'#60a5fa',500:'#3b82f6',600:'#2563eb',700:'#1d4ed8',800:'#1e40af',900:'#1e3a8a',950:'#172554' } }
+} } }
+</script>
+<style type="text/tailwindcss">
+  @layer components {
+    .inp { @apply w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm bg-white focus:outline-none focus:border-brand-600 focus:ring-2 focus:ring-brand-600/20; }
+    .lbl { @apply block text-xs font-bold text-slate-700 mb-1; }
+    .skill-opt { @apply flex items-center gap-2 p-2.5 rounded-xl border border-slate-200 text-xs font-medium text-slate-700 cursor-pointer hover:bg-slate-50; }
+    .modal-bg { @apply fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/60 backdrop-blur-sm p-4 overflow-y-auto; }
+    .card { @apply bg-white rounded-2xl border border-slate-200 p-6 shadow-sm; }
+  }
+</style>
+<style>
+  body { font-family:'Inter',sans-serif; background:#f8fafc; color:#0f172a; }
+  h1,h2,h3,h4,.font-display { font-family:'Plus Jakarta Sans',sans-serif; }
+  .no-scrollbar::-webkit-scrollbar { display:none; }
+  @keyframes floatPulse { 0%,100%{transform:translateY(0) scale(1);box-shadow:0 18px 36px -8px rgba(37,99,235,.42)} 50%{transform:translateY(-6px) scale(1.03);box-shadow:0 24px 44px -8px rgba(29,78,216,.52)} }
+  @keyframes iconSpring { 0%{transform:scale(.75) rotate(-6deg);opacity:0} 65%{transform:scale(1.06) rotate(2deg);opacity:1} 100%{transform:scale(1) rotate(0);opacity:1} }
+
+  /* ===== Animasi Logo Login ===== */
+  .gk-logo{border-radius:30%;background:linear-gradient(145deg,#3b82f6,#2563eb 52%,#1d4ed8);color:#fff;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;
+    box-shadow:0 18px 36px -8px rgba(37,99,235,.45);animation:gkPop .8s cubic-bezier(.34,1.56,.64,1) both, gkFloat 3.2s ease-in-out .9s infinite}
+  .gk-logo::after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.35) 50%,transparent 65%);transform:translateX(-120%);animation:gkShine 2.6s ease-in-out 1s infinite;pointer-events:none}
+  .gk-logo-svg{width:50%;height:50%}
+  .gk-handle,.gk-body,.gk-seam{stroke-dasharray:1;stroke-dashoffset:1;animation:gkDraw .7s ease-out forwards}
+  .gk-body{animation-delay:.25s}.gk-seam{animation-delay:.6s}
+  .gk-handle{transform-box:fill-box;transform-origin:50% 100%;animation:gkDraw .7s ease-out .9s forwards, gkLift 2.8s ease-in-out 2s infinite}
+  .gk-clasp{transform-box:fill-box;transform-origin:center;opacity:0;animation:gkClasp .5s cubic-bezier(.34,1.56,.64,1) 1.1s forwards}
+  @keyframes gkPop{0%{transform:scale(.4) rotate(-12deg);opacity:0}100%{transform:scale(1) rotate(0);opacity:1}}
+  @keyframes gkFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+  @keyframes gkShine{0%{transform:translateX(-120%)}55%,100%{transform:translateX(120%)}}
+  @keyframes gkDraw{to{stroke-dashoffset:0}}
+  @keyframes gkClasp{0%{opacity:0;transform:scale(0)}100%{opacity:1;transform:scale(1)}}
+  @keyframes gkLift{0%,70%,100%{transform:translateY(0)}80%{transform:translateY(-1.2px)}90%{transform:translateY(0)}}
+  .gk-splash{position:fixed;inset:0;z-index:70;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 40%,#1e3a8a,#172554 70%);transition:opacity .6s ease,visibility .6s}
+  .gk-splash.gk-out{opacity:0;visibility:hidden}
+  .gk-splash.gk-gone{display:none}
+  .gk-splash-inner{display:flex;flex-direction:column;align-items:center;position:relative}
+  .gk-logo-splash{width:7rem;height:7rem;margin-bottom:1.5rem}
+  .gk-ripples{position:absolute;top:0;left:50%;width:7rem;height:7rem;transform:translateX(-50%);pointer-events:none}
+  .gk-ripples span{position:absolute;inset:0;border-radius:30%;border:2px solid rgba(147,197,253,.55);opacity:0;animation:gkRipple 2.4s ease-out infinite}
+  .gk-ripples span:nth-child(2){animation-delay:.8s}.gk-ripples span:nth-child(3){animation-delay:1.6s}
+  @keyframes gkRipple{0%{transform:scale(1);opacity:.7}100%{transform:scale(2.2);opacity:0}}
+  .gk-splash-title{color:#fff;font-size:2rem;font-weight:800;letter-spacing:-.02em;opacity:0;transform:translateY(12px);animation:gkUp .6s ease-out 1.2s forwards}
+  .gk-splash-title span{color:#60a5fa}
+  .gk-splash-sub{color:#bfdbfe;font-size:.85rem;margin-top:.35rem;opacity:0;transform:translateY(10px);animation:gkUp .6s ease-out 1.45s forwards}
+  @keyframes gkUp{to{opacity:1;transform:translateY(0)}}
+  .gk-loader{width:7rem;height:4px;border-radius:9999px;background:rgba(255,255,255,.15);margin-top:1.75rem;overflow:hidden;opacity:0;animation:gkUp .4s ease-out 1.6s forwards}
+  .gk-loader i{display:block;height:100%;width:0;border-radius:inherit;background:linear-gradient(90deg,#60a5fa,#fff);animation:gkLoad 1.2s ease-in-out 1.7s forwards}
+  @keyframes gkLoad{to{width:100%}}
+  #loginOnboardingModal.flex>div{animation:gkCardIn .6s cubic-bezier(.22,1,.36,1) both}
+  #loginOnboardingModal.flex #loginProfileForm>*{opacity:0;animation:gkUp .5s ease-out both}
+  #loginOnboardingModal.flex #loginProfileForm>*:nth-child(1){animation-delay:.15s}
+  #loginOnboardingModal.flex #loginProfileForm>*:nth-child(2){animation-delay:.22s}
+  #loginOnboardingModal.flex #loginProfileForm>*:nth-child(3){animation-delay:.29s}
+  #loginOnboardingModal.flex #loginProfileForm>*:nth-child(4){animation-delay:.36s}
+  #loginOnboardingModal.flex #loginProfileForm>*:nth-child(5){animation-delay:.43s}
+  #loginOnboardingModal.flex #loginProfileForm>*:nth-child(6){animation-delay:.5s}
+  @keyframes gkCardIn{0%{opacity:0;transform:translateY(24px) scale(.96)}100%{opacity:1;transform:none}}
+  @media (prefers-reduced-motion:reduce){
+    .gk-logo,.gk-logo::after,.gk-handle,.gk-ripples span{animation:none!important}
+    .gk-handle,.gk-body,.gk-seam{stroke-dashoffset:0}.gk-clasp{opacity:1}
+    .gk-splash-title,.gk-splash-sub,.gk-loader{animation:none!important;opacity:1;transform:none}
+    .gk-loader i{animation:none!important;width:100%}
+    #loginOnboardingModal.flex>div,#loginOnboardingModal.flex #loginProfileForm>*{animation:none!important;opacity:1}
+  }
+
+  /* ===================================================== */
+  /* ===== TAMPILAN ELEGAN + ANIMASI POP-UP ============== */
+  /* ===================================================== */
+  html{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+  body{background:linear-gradient(180deg,#f8fafc 0%,#f1f5f9 100%) fixed!important}
+  h1,h2,h3{letter-spacing:-.022em}
+  ::selection{background:#2563eb;color:#fff}
+  ::-webkit-scrollbar{width:9px}::-webkit-scrollbar-track{background:#f1f5f9}
+  ::-webkit-scrollbar-thumb{background:linear-gradient(#93c5fd,#60a5fa);border-radius:9999px}
+
+  /* Navbar kaca */
+  body header.sticky{background:rgba(255,255,255,.78)!important;-webkit-backdrop-filter:saturate(180%) blur(16px);backdrop-filter:saturate(180%) blur(16px);transition:box-shadow .3s ease,background .3s ease}
+  body header.sticky.gk-scrolled{box-shadow:0 10px 30px -12px rgba(15,23,42,.18);background:rgba(255,255,255,.92)!important}
+  body header nav a{position:relative;transition:color .25s ease,background .25s ease}
+  body header nav a::after{content:"";position:absolute;left:50%;bottom:4px;width:0;height:2px;border-radius:2px;background:linear-gradient(90deg,#3b82f6,#6366f1);transition:width .3s ease,left .3s ease}
+  body header nav a:hover::after{width:55%;left:22.5%}
+
+  /* Hero */
+  #beranda::before{content:"";position:absolute;inset:-20% -10% auto -10%;height:120%;pointer-events:none;
+    background:radial-gradient(40% 35% at 18% 25%,rgba(99,102,241,.14),transparent 70%),radial-gradient(35% 30% at 85% 15%,rgba(59,130,246,.18),transparent 70%),radial-gradient(30% 30% at 70% 85%,rgba(14,165,233,.10),transparent 70%);
+    animation:gkDrift 16s ease-in-out infinite alternate}
+  @keyframes gkDrift{0%{transform:translate3d(0,0,0) scale(1)}100%{transform:translate3d(2.5%,3%,0) scale(1.08)}}
+  body h1 .text-brand-600{background:linear-gradient(90deg,#2563eb,#6366f1 60%,#0ea5e9);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent!important}
+
+  /* Permukaan kartu: lembut, berlapis, naik saat hover */
+  body .card,body #gigsGrid>article,body #cara-kerja .grid>div,body #beranda .lg\:col-span-5>div,
+  body #activeApplicationsList>div,body #completedPortfolioList>div{
+    border-color:rgba(226,232,240,.9)!important;border-radius:1.15rem!important;
+    box-shadow:0 1px 2px rgba(15,23,42,.04),0 8px 24px -12px rgba(15,23,42,.10)!important;
+    transition:transform .35s cubic-bezier(.22,1,.36,1),box-shadow .35s ease,border-color .35s ease}
+  body #gigsGrid>article:hover,body #cara-kerja .grid>div:hover,body #beranda .lg\:col-span-5>div:hover{
+    transform:translateY(-5px);border-color:#bfdbfe!important;
+    box-shadow:0 2px 4px rgba(15,23,42,.04),0 22px 40px -16px rgba(37,99,235,.28)!important}
+  body #gigsGrid>article h3{transition:color .25s ease}
+  body #gigsGrid>article:hover h3{color:#1d4ed8}
+
+  /* Tombol utama: gradasi + kilau + tekan */
+  body button.bg-brand-600,body a.bg-brand-600{background-image:linear-gradient(135deg,#3b82f6,#1d4ed8);position:relative;overflow:hidden;
+    transition:transform .2s ease,box-shadow .3s ease,filter .2s ease}
+  body button.bg-brand-600::after,body a.bg-brand-600::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.35) 50%,transparent 70%);transform:translateX(-130%);transition:transform .7s ease;pointer-events:none}
+  body button.bg-brand-600:hover::after,body a.bg-brand-600:hover::after{transform:translateX(130%)}
+  body button.bg-brand-600:hover,body a.bg-brand-600:hover{transform:translateY(-2px);box-shadow:0 14px 26px -10px rgba(37,99,235,.55)}
+  body button:active,body a.bg-brand-600:active{transform:scale(.97)!important}
+  body button.bg-slate-900{transition:transform .2s ease,box-shadow .3s ease}
+  body button.bg-slate-900:hover{transform:translateY(-2px);box-shadow:0 14px 26px -12px rgba(15,23,42,.5)}
+  body button.bg-emerald-600:hover,body a.bg-emerald-600:hover{box-shadow:0 12px 24px -10px rgba(5,150,105,.55)}
+
+  /* Input elegan */
+  body .inp{border-radius:.85rem;border-color:#e2e8f0;transition:border-color .25s ease,box-shadow .25s ease,background .25s ease}
+  body .inp:hover{border-color:#cbd5e1}
+  body .inp:focus{border-color:#3b82f6;box-shadow:0 0 0 4px rgba(59,130,246,.16)}
+  body .skill-opt{transition:all .25s ease}
+  body .skill-opt:hover{border-color:#93c5fd;background:#eff6ff;transform:translateY(-1px)}
+  body .skill-opt:has(input:checked){border-color:#3b82f6;background:#eff6ff;box-shadow:0 0 0 3px rgba(59,130,246,.12)}
+  body .cat-btn{transition:all .25s ease}
+  body .cat-btn:hover{transform:translateY(-1px)}
+
+  /* ===== POP-UP MODAL ===== */
+  .modal-bg.flex{animation:gkFade .3s ease both}
+  .modal-bg.flex>div{animation:gkPopup .5s cubic-bezier(.34,1.56,.64,1) both;border-radius:1.5rem!important;box-shadow:0 40px 80px -20px rgba(15,23,42,.45)!important}
+  @keyframes gkFade{from{opacity:0}to{opacity:1}}
+  @keyframes gkPopup{0%{opacity:0;transform:translateY(30px) scale(.88)}100%{opacity:1;transform:none}}
+  #loginOnboardingModal.flex{animation:gkFade .4s ease both}
+
+  /* ===== POP-UP TOAST ===== */
+  #toastContainer>div{animation:gkToast .55s cubic-bezier(.34,1.56,.64,1) backwards;border-radius:1rem;border-left:4px solid #3b82f6;box-shadow:0 20px 40px -16px rgba(15,23,42,.35)!important}
+  @keyframes gkToast{0%{opacity:0;transform:translateX(60px) scale(.9)}100%{opacity:1;transform:none}}
+
+  /* ===== POP-UP KARTU (daftar dinamis) ===== */
+  @keyframes gkPopUp{0%{opacity:0;transform:translateY(26px) scale(.94)}100%{opacity:1;transform:none}}
+  #gigsGrid>article{animation:gkPopUp .6s cubic-bezier(.34,1.4,.64,1) backwards}
+  #gigsGrid>article:nth-child(1){animation-delay:.03s}#gigsGrid>article:nth-child(2){animation-delay:.09s}
+  #gigsGrid>article:nth-child(3){animation-delay:.15s}#gigsGrid>article:nth-child(4){animation-delay:.21s}
+  #gigsGrid>article:nth-child(5){animation-delay:.27s}#gigsGrid>article:nth-child(6){animation-delay:.33s}
+  #activeApplicationsList>div,#completedPortfolioList>div{animation:gkPopUp .55s cubic-bezier(.34,1.4,.64,1) backwards}
+  #completedPortfolioList>div:nth-child(2){animation-delay:.08s}#completedPortfolioList>div:nth-child(3){animation-delay:.16s}
+  #emptyGigsState:not(.hidden){animation:gkPopUp .5s ease backwards}
+
+  /* Hero muncul bertahap setelah splash */
+  .gk-hero-go #beranda .lg\:col-span-7>*{animation:gkPopUp .8s cubic-bezier(.22,1,.36,1) backwards}
+  .gk-hero-go #beranda .lg\:col-span-7>*:nth-child(1){animation-delay:.05s}
+  .gk-hero-go #beranda .lg\:col-span-7>*:nth-child(2){animation-delay:.15s}
+  .gk-hero-go #beranda .lg\:col-span-7>*:nth-child(3){animation-delay:.25s}
+  .gk-hero-go #beranda .lg\:col-span-7>*:nth-child(4){animation-delay:.35s}
+  .gk-hero-go #beranda .lg\:col-span-7>*:nth-child(5){animation-delay:.45s}
+  .gk-hero-go #beranda .lg\:col-span-5>div{animation:gkSlideIn .8s cubic-bezier(.34,1.3,.64,1) backwards}
+  .gk-hero-go #beranda .lg\:col-span-5>div:nth-child(1){animation-delay:.3s}
+  .gk-hero-go #beranda .lg\:col-span-5>div:nth-child(2){animation-delay:.45s}
+  .gk-hero-go #beranda .lg\:col-span-5>div:nth-child(3){animation-delay:.6s}
+  @keyframes gkSlideIn{0%{opacity:0;transform:translateX(50px) scale(.95)}100%{opacity:1;transform:none}}
+
+  /* Muncul saat scroll */
+  .gk-reveal{opacity:0;transform:translateY(32px) scale(.97);transition:opacity .8s cubic-bezier(.22,1,.36,1),transform .8s cubic-bezier(.22,1,.36,1)}
+  .gk-reveal.gk-in{opacity:1;transform:none}
+
+  /* Efek pop pada saldo saat berubah */
+  .gk-bump{animation:gkBump .6s cubic-bezier(.34,1.56,.64,1)}
+  @keyframes gkBump{0%{transform:scale(1)}40%{transform:scale(1.14);color:#059669}100%{transform:scale(1)}}
+
+  @media (prefers-reduced-motion:reduce){
+    #beranda::before,.modal-bg.flex,.modal-bg.flex>div,#toastContainer>div,#gigsGrid>article,
+    #activeApplicationsList>div,#completedPortfolioList>div,.gk-hero-go #beranda *{animation:none!important}
+    .gk-reveal{opacity:1;transform:none;transition:none}
+  }
+
+  /* ===================================================== */
+  /* ===== V2: DESAIN ELEGAN NAVY & GOLD ================= */
+  /* ===================================================== */
+  :root{--gold:#c8a45a;--gold-2:#e3c27a;--ink:#0b1224;--ivory:#f7f5f0}
+  html{scroll-padding-top:5rem}
+  body{background:var(--ivory)!important;color:#1b2440}
+  h1,h2{font-family:'Fraunces','Plus Jakarta Sans',serif!important;font-weight:600!important;letter-spacing:-.025em}
+  body section h2{color:var(--ink)}
+  ::selection{background:var(--gold);color:#0b1224}
+  ::-webkit-scrollbar-thumb{background:linear-gradient(#60a5fa,var(--gold))}
+
+  /* progress scroll */
+  #gkProgress{position:fixed;top:0;left:0;height:3px;width:0;z-index:80;background:linear-gradient(90deg,#3b82f6,var(--gold-2));box-shadow:0 0 14px rgba(227,194,122,.7);transition:width .1s linear}
+
+  /* header */
+  body header.sticky{background:rgba(247,245,240,.72)!important;border-bottom:1px solid rgba(200,164,90,.28)!important}
+  body header.sticky.gk-scrolled{background:rgba(247,245,240,.94)!important}
+  body header nav a::after{background:linear-gradient(90deg,#3b82f6,var(--gold))}
+
+  /* label bagian */
+  body section span.uppercase.text-brand-600{color:#a8832f;display:inline-flex;align-items:center;gap:.7rem;letter-spacing:.2em;font-size:.68rem}
+  body section span.uppercase.text-brand-600::before{content:"";width:30px;height:1px;background:var(--gold)}
+
+  /* ===== HERO GELAP + AURORA ===== */
+  #beranda{background:radial-gradient(120% 90% at 18% 0%,#17306b 0%,#0b1430 52%,#070d20 100%)!important;border-bottom:1px solid rgba(200,164,90,.35)!important}
+  #beranda>div.absolute{display:none}
+  #beranda>div.relative{z-index:2}
+  #beranda::before{inset:-25% -15% auto -15%;height:140%;z-index:0;filter:blur(36px);opacity:1;
+    background:radial-gradient(34% 40% at 14% 22%,rgba(59,130,246,.5),transparent 70%),radial-gradient(30% 36% at 86% 12%,rgba(200,164,90,.3),transparent 70%),radial-gradient(36% 40% at 74% 90%,rgba(99,102,241,.4),transparent 70%);
+    animation:gkAurora 14s ease-in-out infinite alternate}
+  @keyframes gkAurora{0%{transform:translate3d(-3%,-2%,0) scale(1) rotate(0)}100%{transform:translate3d(4%,3%,0) scale(1.14) rotate(6deg)}}
+  #beranda::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+    background-image:radial-gradient(420px circle at var(--hx,50%) var(--hy,30%),rgba(125,165,255,.22),transparent 60%),linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);
+    background-size:auto,56px 56px,56px 56px}
+  #beranda h1{color:#fff}
+  #beranda h1 .text-brand-600{background:linear-gradient(90deg,#93c5fd,var(--gold-2),#93c5fd);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent!important;animation:gkShimmer 6s linear infinite}
+  @keyframes gkShimmer{to{background-position:220% 0}}
+  #beranda .text-slate-600{color:#c3cbe0}
+  #beranda strong.text-slate-800,#beranda .text-slate-900,#beranda h3{color:#fff}
+  #beranda .text-slate-700{color:#dbe2f3}
+  #beranda .text-slate-400{color:#8f9bbd}
+  #beranda .border-slate-200\/80{border-color:rgba(255,255,255,.12)}
+  #beranda .text-emerald-700{color:#6ee7b7}
+  #beranda .bg-white{background:rgba(255,255,255,.06)!important;border-color:rgba(255,255,255,.15)!important;color:#e8edfb;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+  #beranda a.bg-white:hover{background:rgba(255,255,255,.13)!important;border-color:rgba(227,194,122,.6)!important}
+  #beranda .bg-brand-50{background:rgba(59,130,246,.2)!important;border-color:rgba(147,197,253,.3)!important;color:#bfdbfe!important}
+  #beranda .lg\:col-span-5>div:hover{border-color:rgba(227,194,122,.55)!important;box-shadow:0 24px 50px -18px rgba(0,0,0,.6),0 0 40px -10px rgba(227,194,122,.35)!important}
+  /* kata judul muncul satu-satu */
+  .gk-w{display:inline-block;opacity:0;transform:translateY(.7em) rotateX(-45deg);filter:blur(8px);transform-origin:50% 100%}
+  .gk-hero-go .gk-w{animation:gkWord .9s cubic-bezier(.22,1,.36,1) forwards;animation-delay:calc(var(--i)*75ms + 150ms)}
+  @keyframes gkWord{to{opacity:1;transform:none;filter:blur(0)}}
+
+  /* band marquee */
+  .gk-marquee{background:#070d20;border-bottom:1px solid rgba(200,164,90,.3);overflow:hidden;white-space:nowrap;padding:.95rem 0}
+  .gk-marquee-track{display:inline-flex;gap:3rem;animation:gkMarq 38s linear infinite;padding-left:3rem}
+  .gk-marquee:hover .gk-marquee-track{animation-play-state:paused}
+  .gk-marquee span{color:var(--gold);font-size:.72rem;letter-spacing:.28em;text-transform:uppercase;font-weight:600;display:inline-flex;align-items:center;gap:3rem}
+  .gk-marquee span::after{content:"◆";font-size:.5rem;color:#56648f}
+  @keyframes gkMarq{to{transform:translateX(-50%)}}
+
+  /* ===== KARTU: spotlight emas + garis bawah ===== */
+  body .card,body #gigsGrid>article,body #cara-kerja .grid>div{position:relative;background:#fff}
+  body #gigsGrid>article{overflow:hidden;transition:transform .18s ease-out,box-shadow .35s ease,border-color .35s ease;will-change:transform}
+  body .card::before,body #gigsGrid>article::before,body #cara-kerja .grid>div::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .4s ease;
+    background:radial-gradient(380px circle at var(--mx,50%) var(--my,50%),rgba(200,164,90,.16),transparent 45%)}
+  body .card:hover::before,body #gigsGrid>article:hover::before,body #cara-kerja .grid>div:hover::before{opacity:1}
+  body #gigsGrid>article::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:0;background:linear-gradient(90deg,#3b82f6,var(--gold-2));transition:width .6s cubic-bezier(.22,1,.36,1)}
+  body #gigsGrid>article:hover::after{width:100%}
+  body #gigsGrid>article:hover,body #cara-kerja .grid>div:hover{border-color:rgba(200,164,90,.55)!important;box-shadow:0 2px 4px rgba(15,23,42,.05),0 28px 50px -20px rgba(11,18,36,.35)!important}
+  body #gigsGrid>article:hover h3{color:#14307f}
+  body #cara-kerja{background:linear-gradient(180deg,#efece4,var(--ivory))!important;border-top:1px solid rgba(200,164,90,.4)!important}
+  body #cara-kerja .grid>div .font-display.font-extrabold{font-family:'Fraunces',serif;font-weight:600}
+
+  /* tombol & input */
+  body button.bg-brand-600,body a.bg-brand-600{background-image:linear-gradient(135deg,#2f5bd8,#14307f);box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 10px 22px -10px rgba(20,48,127,.6)}
+  body .inp:focus{border-color:var(--gold);box-shadow:0 0 0 4px rgba(200,164,90,.2)}
+  body .skill-opt:has(input:checked){border-color:var(--gold);background:#fbf6e9;box-shadow:0 0 0 3px rgba(200,164,90,.16)}
+  body .skill-opt:hover{border-color:var(--gold);background:#fbf6e9}
+
+  /* modal & toast */
+  .modal-bg.flex>div,#loginOnboardingModal.flex>div{border:1px solid rgba(200,164,90,.4)!important;box-shadow:0 50px 100px -30px rgba(7,13,32,.7),0 0 0 1px rgba(255,255,255,.4) inset!important}
+  #toastContainer>div{border-left-color:var(--gold)}
+  .gk-splash{background:radial-gradient(circle at 50% 40%,#17306b,#070d20 72%)}
+  .gk-splash-title span{color:var(--gold-2)}
+  .gk-loader i{background:linear-gradient(90deg,#60a5fa,var(--gold-2))}
+  .gk-ripples span{border-color:rgba(227,194,122,.45)}
+
+  /* footer */
+  footer{background:#070d20!important;color:#8f9bbd!important;border-top:1px solid rgba(200,164,90,.4)!important}
+
+  /* sorotan dashboard setelah profil disimpan */
+  #profil-mahasiswa.gk-welcome .lg\:col-span-5>.card:first-child{animation:gkGlow 2.4s ease-out 1}
+  @keyframes gkGlow{0%{filter:drop-shadow(0 0 0 rgba(200,164,90,0))}30%{filter:drop-shadow(0 0 26px rgba(227,194,122,.85))}100%{filter:drop-shadow(0 0 0 rgba(200,164,90,0))}}
+  #profil-mahasiswa.gk-welcome #profileAvatarInitials{animation:gkPulse 1.2s ease-out 2}
+  @keyframes gkPulse{0%{box-shadow:0 0 0 0 rgba(200,164,90,.8)}100%{box-shadow:0 0 0 22px rgba(200,164,90,0)}}
+
+  @media (prefers-reduced-motion:reduce){
+    #beranda::before,#beranda h1 .text-brand-600,.gk-marquee-track,.gk-hero-go .gk-w,#profil-mahasiswa.gk-welcome *{animation:none!important}
+    .gk-w{opacity:1;transform:none;filter:none}
+  }
+</style>
+</head>
+<body class="antialiased selection:bg-brand-600 selection:text-white">
+
+<!-- ANIMASI LOGO LOGIN (splash) -->
+<div id="loginSplash" class="gk-splash" aria-hidden="true">
+  <div class="gk-splash-inner">
+    <div class="gk-ripples"><span></span><span></span><span></span></div>
+    <div class="gk-logo gk-logo-splash"><svg class="gk-logo-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-label="Ikon Koper Gigs Kampus">
+  <path class="gk-handle" pathLength="1" d="M9 6V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v1"/>
+  <rect class="gk-body" pathLength="1" x="3" y="6" width="18" height="14" rx="3.2"/>
+  <path class="gk-seam" pathLength="1" d="M3.5 11.5c2.7 2.2 5.6 3.3 8.5 3.3s5.8-1.1 8.5-3.3"/>
+  <rect class="gk-clasp" x="10.2" y="9.6" width="3.6" height="2" rx="1" fill="currentColor" stroke="none"/>
+</svg></div>
+    <h2 class="gk-splash-title font-display">Gigs<span>Kampus</span></h2>
+    <p class="gk-splash-sub">Tugas digital 1–3 jam dari kos</p>
+    <div class="gk-loader"><i></i></div>
+  </div>
+</div>
+
+<!-- LOGIN / PROFIL AWAL -->
+<div id="loginOnboardingModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/70 backdrop-blur-md p-4 overflow-y-auto">
+  <div class="bg-white rounded-3xl max-w-xl w-full p-6 sm:p-8 shadow-2xl border border-slate-200 my-auto">
+    <div class="flex flex-col items-center text-center mb-6">
+      <div class="gk-logo gk-logo-modal w-20 h-20 flex items-center justify-center mb-4">
+        <svg class="gk-logo-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-label="Ikon Koper Gigs Kampus">
+  <path class="gk-handle" pathLength="1" d="M9 6V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v1"/>
+  <rect class="gk-body" pathLength="1" x="3" y="6" width="18" height="14" rx="3.2"/>
+  <path class="gk-seam" pathLength="1" d="M3.5 11.5c2.7 2.2 5.6 3.3 8.5 3.3s5.8-1.1 8.5-3.3"/>
+  <rect class="gk-clasp" x="10.2" y="9.6" width="3.6" height="2" rx="1" fill="currentColor" stroke="none"/>
+</svg>
+      </div>
+      <span class="inline-flex px-3 py-1 rounded-full bg-brand-50 border border-brand-200 text-brand-700 text-[11px] font-bold uppercase tracking-wider mb-2">Masuk &amp; Profil Awal Mahasiswa</span>
+      <h2 class="font-display text-2xl sm:text-3xl font-extrabold tracking-tight">Selamat Datang di Gigs<span class="text-brand-600">Kampus</span></h2>
+      <p class="text-xs sm:text-sm text-slate-500 mt-1.5 max-w-md">Lengkapi profil awal untuk mulai melamar tugas 1–3 jam dari kos, mengirim hasil kerja, dan membangun portofolio.</p>
+    </div>
+    <form id="loginProfileForm" class="space-y-3.5">
+      <div class="grid sm:grid-cols-2 gap-3.5">
+        <div><label class="lbl">Nama Lengkap (Sesuai KTM) *</label><input id="loginFullName" required class="inp" placeholder="Contoh: Muhammad Riffat Fadhilah"></div>
+        <div><label class="lbl">NIM / NPM *</label><input id="loginNim" required class="inp" placeholder="Contoh: 2640040215"></div>
+      </div>
+      <div class="grid sm:grid-cols-3 gap-3.5">
+        <div class="sm:col-span-2"><label class="lbl">Universitas &amp; Jurusan *</label><input id="loginCampus" required class="inp" placeholder="Contoh: UI - Sistem Informasi"></div>
+        <div><label class="lbl">Semester *</label>
+          <select id="loginSemester" required class="inp"><option value="">Pilih...</option><option>Semester 1</option><option>Semester 2</option><option>Semester 3</option><option>Semester 4</option><option>Semester 5+</option></select></div>
+      </div>
+      <div><label class="lbl">Nomor WhatsApp Aktif *</label><input type="tel" id="loginWhatsapp" required class="inp" placeholder="Contoh: 081288990011"></div>
+      <div><label class="lbl">Keahlian Utama (minimal 1) *</label>
+        <div class="grid grid-cols-2 gap-2" id="loginSkillsContainer">
+          <label class="skill-opt"><input type="checkbox" value="Input Data" class="login-skill-cb rounded text-brand-600"><span>Input Data</span></label>
+          <label class="skill-opt"><input type="checkbox" value="Transkrip Rekaman Suara" class="login-skill-cb rounded text-brand-600"><span>Transkrip Suara</span></label>
+          <label class="skill-opt"><input type="checkbox" value="Desain Konten Sederhana" class="login-skill-cb rounded text-brand-600"><span>Desain Konten</span></label>
+          <label class="skill-opt"><input type="checkbox" value="Moderasi Komentar Media Sosial" class="login-skill-cb rounded text-brand-600"><span>Moderasi Sosmed</span></label>
+        </div></div>
+      <div><label class="lbl">Bio Singkat / Link Portofolio</label><textarea id="loginBio" rows="2" class="inp" placeholder="Ceritakan pengalaman singkat atau tautan hasil karyamu..."></textarea></div>
+      <div class="pt-2 flex flex-col sm:flex-row items-center gap-2.5">
+        <button type="button" onclick="fillDemoStudentLogin()" class="w-full sm:w-auto px-4 py-3 rounded-xl border border-slate-200 hover:bg-slate-50 text-xs font-bold">Isi Contoh Mahasiswa</button>
+        <button type="submit" class="w-full flex-1 py-3.5 px-5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-sm font-bold shadow-lg shadow-brand-600/25 flex items-center justify-center gap-2"><i class="ph-bold ph-sign-in text-lg"></i>Masuk &amp; Simpan Profil Awal</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div id="toastContainer" class="fixed bottom-5 right-5 z-[60] flex flex-col gap-3 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+<!-- NAVBAR -->
+<header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-slate-200/80">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex justify-between items-center h-16 sm:h-20">
+      <a href="#beranda" class="flex items-center gap-2.5 group">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-brand-600 to-brand-800 flex items-center justify-center text-white shadow-md group-hover:scale-105 transition-transform"><i class="ph-bold ph-briefcase text-xl"></i></div>
+        <div><span class="font-display font-extrabold text-xl tracking-tight">Gigs<span class="text-brand-600">Kampus</span></span>
+        <span class="hidden sm:block text-[10px] font-medium text-slate-500 -mt-1 tracking-wide">MICRO-GIGS MAHASISWA &amp; UMKM</span></div>
+      </a>
+      <nav class="hidden md:flex items-center gap-1 lg:gap-2">
+        <a href="#beranda" class="px-3.5 py-2 rounded-lg text-sm font-medium text-slate-600 hover:text-brand-600 hover:bg-brand-50/70">Beranda</a>
+        <a href="#cari-gigs" class="px-3.5 py-2 rounded-lg text-sm font-medium text-slate-600 hover:text-brand-600 hover:bg-brand-50/70">Cari Gigs</a>
+        <a href="#profil-mahasiswa" class="px-3.5 py-2 rounded-lg text-sm font-medium text-slate-600 hover:text-brand-600 hover:bg-brand-50/70">Profil &amp; Portofolio</a>
+        <a href="#cara-kerja" class="px-3.5 py-2 rounded-lg text-sm font-medium text-slate-600 hover:text-brand-600 hover:bg-brand-50/70">Cara Kerja &amp; Keamanan</a>
+      </nav>
+      <div class="hidden sm:flex items-center gap-2.5">
+        <div class="flex items-center gap-2 bg-brand-50 border border-brand-200/80 px-3 py-1.5 rounded-full"><span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span><span class="text-xs font-semibold text-brand-800" id="navBalanceDisplay">Saldo: Rp425.000</span></div>
+        <button type="button" onclick="openLoginModal()" class="px-3 py-1.5 rounded-xl border border-slate-200 hover:border-brand-300 hover:bg-brand-50/60 text-xs font-bold text-slate-700 flex items-center gap-1.5"><i class="ph-bold ph-user-switch text-brand-600"></i>Ganti Akun</button>
+      </div>
+      <button id="mobileMenuBtn" class="md:hidden p-2.5 rounded-xl text-slate-600 hover:bg-slate-100" aria-label="Buka Menu"><i class="ph-bold ph-list text-2xl"></i></button>
+    </div>
+  </div>
+  <div id="mobileMenu" class="hidden md:hidden bg-white border-b border-slate-200 px-4 pt-2 pb-5 space-y-1.5 shadow-lg">
+    <a href="#beranda" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-700 hover:bg-brand-50">Beranda</a>
+    <a href="#cari-gigs" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-700 hover:bg-brand-50">Cari Gigs</a>
+    <a href="#profil-mahasiswa" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-700 hover:bg-brand-50">Profil &amp; Portofolio</a>
+    <a href="#cara-kerja" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-700 hover:bg-brand-50">Cara Kerja &amp; Keamanan</a>
+    <div class="pt-2 px-4 flex flex-wrap items-center gap-2">
+      <div class="inline-flex items-center gap-2 bg-brand-50 border border-brand-200 px-3.5 py-1.5 rounded-full"><span class="w-2 h-2 rounded-full bg-emerald-500"></span><span class="text-xs font-bold text-brand-800" id="mobileBalanceDisplay">Saldo Mahasiswa: Rp425.000</span></div>
+      <button type="button" onclick="openLoginModal()" class="px-3 py-1.5 rounded-xl border border-slate-200 text-xs font-bold text-slate-700">Masuk / Ganti Akun</button>
+    </div>
+  </div>
+</header>
+
+<!-- HERO -->
+<section id="beranda" class="relative overflow-hidden bg-gradient-to-b from-brand-50/90 via-white to-slate-50 pt-10 pb-16 sm:pt-16 sm:pb-24 border-b border-slate-200/70">
+  <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[900px] h-[400px] bg-brand-400/10 blur-3xl rounded-full pointer-events-none"></div>
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+    <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+      <div class="lg:col-span-7 text-center lg:text-left">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-brand-200 shadow-sm mb-6">
+          <span class="px-2 py-0.5 text-[11px] font-bold uppercase tracking-wider bg-brand-600 text-white rounded-full">Khusus Mahasiswa</span>
+          <span class="text-xs sm:text-sm font-medium text-slate-700">Solusi Uang Saku Tambahan Tanpa Ganggu Kuliah</span>
+        </div>
+        <h1 class="font-display text-3xl sm:text-5xl lg:text-[52px] font-extrabold tracking-tight leading-[1.15] mb-5">Tugas Digital <span class="text-brand-600">1–3 Jam</span> dari Kos, Bayaran Penuh Tanpa Potongan.</h1>
+        <p class="text-base sm:text-lg text-slate-600 leading-relaxed max-w-2xl mx-auto lg:mx-0 mb-8">Hubungkan jadwal kosong kuliahmu dengan UMKM terverifikasi di sekitar kampus. Kerjakan input data, transkrip suara, desain konten sederhana, hingga moderasi komentar — <strong class="text-slate-800">bayaran 100% utuh milikmu.</strong></p>
+        <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3.5 mb-10">
+          <a href="#cari-gigs" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-2xl bg-brand-600 hover:bg-brand-700 text-white font-semibold shadow-lg shadow-brand-600/25"><i class="ph-bold ph-magnifying-glass text-lg"></i>Cari Gigs Sekarang</a>
+          <a href="#profil-mahasiswa" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-2xl bg-white hover:bg-slate-50 border-2 border-slate-200 hover:border-brand-300 font-semibold"><i class="ph-bold ph-medal text-lg text-brand-600"></i>Lihat Profil &amp; Portofolio</a>
+        </div>
+        <div class="pt-6 border-t border-slate-200/80">
+          <p class="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-3">Pembayaran Aman Escrow &amp; Pencairan Cepat Via:</p>
+          <div class="flex flex-wrap items-center justify-center lg:justify-start gap-2.5">
+            <span class="px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-xs font-bold text-slate-700">GoPay</span>
+            <span class="px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-xs font-bold text-slate-700">OVO</span>
+            <span class="px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-xs font-bold text-slate-700">DANA</span>
+            <span class="px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-xs font-bold text-slate-700">ShopeePay</span>
+            <span class="px-3 py-1.5 rounded-lg bg-brand-50 border border-brand-200 text-xs font-bold text-brand-700 flex items-center gap-1"><i class="ph-fill ph-shield-check"></i>Midtrans / Xendit Escrow</span>
+          </div>
+        </div>
+      </div>
+      <div class="lg:col-span-5 space-y-4">
+        <div class="bg-white p-5 sm:p-6 rounded-2xl border border-slate-200/90 shadow-sm hover:border-brand-300 transition-all flex items-start gap-4">
+          <div class="w-12 h-12 rounded-xl bg-brand-100 text-brand-600 flex items-center justify-center shrink-0"><i class="ph-duotone ph-clock-countdown text-2xl"></i></div>
+          <div><div class="flex items-center gap-2 mb-1"><h3 class="font-display font-bold text-base sm:text-lg">Durasi Singkat 1–3 Jam</h3><span class="text-[11px] font-semibold px-2 py-0.5 rounded-md bg-brand-50 text-brand-700">Fleksibel</span></div>
+          <p class="text-sm text-slate-600">Dirancang agar tidak bentrok dengan jadwal kuliah. Kerjakan langsung dari kos atau perpustakaan.</p></div>
+        </div>
+        <div class="bg-white p-5 sm:p-6 rounded-2xl border border-brand-200 shadow-md hover:border-brand-400 transition-all flex items-start gap-4">
+          <div class="w-12 h-12 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0"><i class="ph-duotone ph-wallet text-2xl"></i></div>
+          <div><h3 class="font-display font-bold text-base sm:text-lg mb-1">100% Bayaran Bersih Tanpa Potongan</h3>
+          <p class="text-sm text-slate-600">Tugas senilai <strong class="text-slate-900">Rp150.000</strong> diterima utuh <strong class="text-emerald-700">Rp150.000</strong>. Biaya platform ditanggung UMKM pemberi kerja.</p></div>
+        </div>
+        <div class="bg-white p-5 sm:p-6 rounded-2xl border border-slate-200/90 shadow-sm hover:border-brand-300 transition-all flex items-start gap-4">
+          <div class="w-12 h-12 rounded-xl bg-sky-100 text-sky-700 flex items-center justify-center shrink-0"><i class="ph-duotone ph-seal-check text-2xl"></i></div>
+          <div><h3 class="font-display font-bold text-base sm:text-lg mb-1">Terverifikasi Anti-Penipuan</h3>
+          <p class="text-sm text-slate-600">Setiap lowongan diperiksa tim kami sebelum tayang. Dana ditahan aman di Escrow hingga tugas selesai.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BAND KATEGORI -->
+<div class="gk-marquee" aria-hidden="true"><div class="gk-marquee-track">
+  <span>Input Data</span><span>Transkrip Rekaman Suara</span><span>Desain Konten Sederhana</span><span>Moderasi Komentar Media Sosial</span><span>Escrow Aman</span><span>Bayaran 100% Utuh</span>
+  <span>Input Data</span><span>Transkrip Rekaman Suara</span><span>Desain Konten Sederhana</span><span>Moderasi Komentar Media Sosial</span><span>Escrow Aman</span><span>Bayaran 100% Utuh</span>
+</div></div>
+
+<!-- CARI GIGS -->
+<section id="cari-gigs" class="py-14 sm:py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+  <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+    <div>
+      <span class="text-xs font-bold uppercase tracking-wider text-brand-600">Eksplorasi Tugas Siap Lamar</span>
+      <h2 class="font-display text-2xl sm:text-3xl font-extrabold mt-1">Lowongan Tugas Digital Sekitar Kampus</h2>
+      <p class="text-sm sm:text-base text-slate-600 mt-1">Pilih tugas sesuai keahlian dan waktu luangmu. Semua nominal adalah bayaran bersih.</p>
+    </div>
+    <div class="text-sm text-slate-500 font-medium bg-white px-4 py-2 rounded-xl border border-slate-200 self-start md:self-auto">Menampilkan <span id="gigCount" class="font-bold text-brand-600">6</span> tugas aktif terverifikasi</div>
+  </div>
+  <div class="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200 shadow-sm mb-8 space-y-4">
+    <div class="grid grid-cols-1 md:grid-cols-12 gap-3.5">
+      <div class="md:col-span-6 relative"><i class="ph ph-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-lg"></i>
+        <input id="searchInput" placeholder="Cari tugas (misal: kedai kopi, transkrip, instagram, excel)..." class="inp pl-10"></div>
+      <div class="md:col-span-3"><select id="durationFilter" class="inp"><option value="all">Semua Durasi (1–3 Jam)</option><option value="1">1 Jam (Super Singkat)</option><option value="2">2 Jam</option><option value="3">3 Jam</option></select></div>
+      <div class="md:col-span-3"><select id="sortFilter" class="inp"><option value="newest">Urutkan: Terbaru</option><option value="highest">Bayaran Tertinggi</option><option value="shortest">Durasi Tersingkat</option></select></div>
+    </div>
+    <div class="flex items-center gap-2 overflow-x-auto pb-1 no-scrollbar" id="categoryButtons">
+      <button data-category="all" class="cat-btn shrink-0 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-brand-600 text-white">Semua Kategori</button>
+      <button data-category="Input Data" class="cat-btn shrink-0 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200/70"><i class="ph-bold ph-table mr-1"></i>Input Data</button>
+      <button data-category="Transkrip Rekaman Suara" class="cat-btn shrink-0 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200/70"><i class="ph-bold ph-microphone mr-1"></i>Transkrip Rekaman Suara</button>
+      <button data-category="Desain Konten Sederhana" class="cat-btn shrink-0 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200/70"><i class="ph-bold ph-paint-brush mr-1"></i>Desain Konten Sederhana</button>
+      <button data-category="Moderasi Komentar Media Sosial" class="cat-btn shrink-0 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200/70"><i class="ph-bold ph-chats-circle mr-1"></i>Moderasi Komentar Media Sosial</button>
+    </div>
+  </div>
+  <div id="gigsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+  <div id="emptyGigsState" class="hidden text-center py-16 bg-white rounded-2xl border border-slate-200">
+    <div class="w-16 h-16 rounded-2xl bg-slate-100 text-slate-400 flex items-center justify-center mx-auto mb-4"><i class="ph-duotone ph-magnifying-glass text-3xl"></i></div>
+    <h3 class="font-display font-bold text-lg">Tidak ada tugas yang cocok</h3>
+    <p class="text-sm text-slate-500 mt-1 mb-5">Coba ubah kata kunci pencarian atau pilih kategori lain.</p>
+    <button onclick="resetFilters()" class="px-5 py-2.5 rounded-xl bg-brand-600 text-white text-sm font-semibold hover:bg-brand-700">Reset Semua Filter</button>
+  </div>
+</section>
+
+<!-- PROFIL & DASHBOARD -->
+<section id="profil-mahasiswa" class="py-14 sm:py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+  <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+    <div>
+      <span class="text-xs font-bold uppercase tracking-wider text-brand-600">Dashboard Mahasiswa &amp; Portofolio</span>
+      <h2 class="font-display text-2xl sm:text-3xl font-extrabold mt-1">Profil Pelamar, Submit Tugas &amp; Portofolio</h2>
+      <p class="text-sm sm:text-base text-slate-600 mt-1">Kelola profil, unggah hasil kerja untuk pencairan dana, dan pantau rating kualitas pekerjaan.</p>
+    </div>
+    <div class="flex flex-wrap items-center gap-2.5">
+      <button onclick="openDisputeModal()" class="px-4 py-2.5 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 text-xs sm:text-sm font-semibold flex items-center gap-2"><i class="ph-bold ph-warning-circle text-base"></i>Bantuan Sengketa</button>
+      <a href="https://wa.me/6281234567890?text=Halo%20Admin%20Gigs%20Kampus,%20saya%20butuh%20bantuan%20terkait%20tugas." target="_blank" rel="noopener" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-semibold flex items-center gap-2"><i class="ph-bold ph-whatsapp-logo text-base"></i>CS WhatsApp Uji Coba</a>
+    </div>
+  </div>
+  <div class="grid lg:grid-cols-12 gap-6 items-start">
+    <div class="lg:col-span-5 space-y-6">
+      <div class="card">
+        <div class="flex items-start justify-between gap-3 mb-4">
+          <div class="flex items-center gap-3.5">
+            <div id="profileAvatarInitials" class="w-14 h-14 rounded-2xl bg-gradient-to-br from-brand-600 to-brand-800 text-white font-display font-extrabold text-xl flex items-center justify-center shadow-md shrink-0">MR</div>
+            <div>
+              <div class="flex items-center gap-1.5"><h3 id="profileDisplayName" class="font-display font-bold text-lg">Muhammad Riffat Fadhilah</h3><i class="ph-fill ph-seal-check text-brand-600 text-lg" title="Mahasiswa Terverifikasi KTM"></i></div>
+              <p id="profileDisplayCampus" class="text-xs text-slate-500"></p>
+              <div class="flex items-center gap-1.5 mt-1"><i class="ph-fill ph-star text-amber-400 text-sm"></i><span id="profileAvgQualityRating" class="text-xs font-bold">5.0 / 5.0</span><span id="profileCompletedBadge" class="text-xs text-slate-400"></span></div>
+            </div>
+          </div>
+          <span class="px-2.5 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-[11px] font-bold shrink-0">Profil Aktif</span>
+        </div>
+        <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 mb-4 space-y-2 text-xs">
+          <div class="flex flex-wrap items-center justify-between gap-2 text-slate-600"><span>NIM: <strong id="profileDisplayNim" class="text-slate-800"></strong></span><span>WA: <strong id="profileDisplayWa" class="text-slate-800"></strong></span></div>
+          <div id="profileDisplaySkills" class="flex flex-wrap gap-1 pt-1"></div>
+          <p id="profileDisplayBio" class="text-slate-600 leading-relaxed pt-1 border-t border-slate-200/70"></p>
+        </div>
+        <div class="flex items-center gap-2 mb-4">
+          <button type="button" onclick="toggleEditProfilePanel()" class="flex-1 py-2.5 px-3.5 rounded-xl border border-brand-200 bg-brand-50/70 hover:bg-brand-100/80 text-brand-800 text-xs font-bold flex items-center justify-center gap-1.5"><i class="ph-bold ph-pencil-simple text-sm"></i><span id="toggleEditProfileLabel">Edit Profil</span></button>
+          <button type="button" onclick="openLoginModal()" class="py-2.5 px-3.5 rounded-xl border border-slate-200 hover:bg-slate-50 text-slate-700 text-xs font-bold flex items-center gap-1.5"><i class="ph-bold ph-sign-out text-sm"></i>Ganti Akun</button>
+        </div>
+        <div class="bg-brand-50/80 border border-brand-200/80 rounded-xl p-4 mb-4">
+          <div class="flex items-center justify-between mb-1"><span class="text-xs font-semibold text-brand-800">Saldo Tersedia (100% Bersih)</span><span class="text-[11px] font-bold px-2 py-0.5 rounded bg-emerald-100 text-emerald-800">Bebas Potongan</span></div>
+          <div class="font-display text-2xl sm:text-3xl font-extrabold text-brand-900" id="dashboardTotalEarnings">Rp425.000</div>
+          <p class="text-[11px] text-brand-700 mt-1">Dana otomatis masuk setelah UMKM menyetujui file hasil kerjamu.</p>
+        </div>
+        <button onclick="simulateWithdraw()" class="w-full py-3 px-4 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-sm font-semibold flex items-center justify-center gap-2"><i class="ph-bold ph-arrow-square-up-right text-base"></i>Simulasi Tarik Saldo ke E-Wallet</button>
+      </div>
+
+      <div id="editProfilePanel" class="hidden card !border-brand-200 !shadow-md">
+        <div class="flex items-center justify-between mb-1">
+          <h3 class="font-display font-bold text-lg flex items-center gap-2"><i class="ph-duotone ph-user-circle-gear text-brand-600 text-xl"></i>Edit Profil Pelamar</h3>
+          <button type="button" onclick="toggleEditProfilePanel(false)" class="p-1.5 rounded-lg text-slate-400 hover:bg-slate-100"><i class="ph-bold ph-x"></i></button>
+        </div>
+        <p class="text-xs text-slate-500 mb-4">Perbarui identitas dan keahlian yang otomatis dikirim saat melamar.</p>
+        <form id="studentProfileForm" class="space-y-3.5">
+          <div><label class="lbl">Nama Lengkap (Sesuai KTM) *</label><input id="profFullName" required class="inp"></div>
+          <div class="grid grid-cols-2 gap-3">
+            <div><label class="lbl">NIM / NPM *</label><input id="profNim" required class="inp"></div>
+            <div><label class="lbl">Semester *</label><select id="profSemester" required class="inp"><option value="">Pilih...</option><option>Semester 1</option><option>Semester 2</option><option>Semester 3</option><option>Semester 4</option><option>Semester 5+</option></select></div>
+          </div>
+          <div class="grid sm:grid-cols-2 gap-3">
+            <div><label class="lbl">Universitas &amp; Jurusan *</label><input id="profCampus" required class="inp"></div>
+            <div><label class="lbl">No. WhatsApp Aktif *</label><input type="tel" id="profWhatsapp" required class="inp"></div>
+          </div>
+          <div><label class="lbl">Keahlian Utama (minimal 1) *</label>
+            <div class="grid grid-cols-2 gap-2">
+              <label class="skill-opt"><input type="checkbox" value="Input Data" class="prof-skill-cb rounded text-brand-600"><span>Input Data</span></label>
+              <label class="skill-opt"><input type="checkbox" value="Transkrip Rekaman Suara" class="prof-skill-cb rounded text-brand-600"><span>Transkrip Suara</span></label>
+              <label class="skill-opt"><input type="checkbox" value="Desain Konten Sederhana" class="prof-skill-cb rounded text-brand-600"><span>Desain Konten</span></label>
+              <label class="skill-opt"><input type="checkbox" value="Moderasi Komentar Media Sosial" class="prof-skill-cb rounded text-brand-600"><span>Moderasi Sosmed</span></label>
+            </div></div>
+          <div><label class="lbl">Bio Singkat / Link Portofolio</label><textarea id="profBio" rows="2" class="inp"></textarea></div>
+          <div class="flex items-center gap-2 pt-1">
+            <button type="button" onclick="toggleEditProfilePanel(false)" class="px-4 py-3 rounded-xl border border-slate-200 text-xs font-bold hover:bg-slate-50">Batal</button>
+            <button type="submit" class="flex-1 py-3 px-4 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-sm font-bold flex items-center justify-center gap-2"><i class="ph-bold ph-floppy-disk"></i>Simpan Perubahan Profil</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <div class="lg:col-span-7 space-y-6">
+      <div class="card">
+        <h3 class="font-display font-bold text-lg flex items-center gap-2"><i class="ph-duotone ph-upload-simple text-brand-600 text-xl"></i>Tugas Aktif &amp; Pengiriman Hasil Kerja (<span id="activeApplicationsCount">1</span>)</h3>
+        <p class="text-xs text-slate-500 mb-4">Unggah file hasil kerja untuk diperiksa UMKM. Dana Escrow cair 100% setelah disetujui.</p>
+        <div id="activeApplicationsList" class="space-y-4"></div>
+      </div>
+      <div class="card">
+        <h3 class="font-display font-bold text-lg flex items-center gap-2"><i class="ph-duotone ph-medal text-brand-600 text-xl"></i>Portofolio Hasil Kerja &amp; Rating Kualitas</h3>
+        <p class="text-xs text-slate-500 mb-4">Rating dihitung objektif dari kualitas file, catatan hasil kerja, dan kesesuaian kategori. Klik <strong>"Lihat Hasil Pekerjaan"</strong> untuk pratinjau.</p>
+        <div id="completedPortfolioList" class="space-y-4"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CARA KERJA -->
+<section id="cara-kerja" class="py-14 sm:py-20 bg-brand-50/60 border-t border-slate-200/80">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center max-w-2xl mx-auto mb-12">
+      <span class="text-xs font-bold uppercase tracking-wider text-brand-600">Sistem Keamanan Berlapis</span>
+      <h2 class="font-display text-2xl sm:text-3xl font-extrabold mt-1">Alur Kerja Aman &amp; Anti-Penipuan</h2>
+      <p class="text-sm sm:text-base text-slate-600 mt-2">Dirancang untuk menghilangkan keraguan saat memulai kerja tambahan pertama kali.</p>
+    </div>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      <div class="bg-white p-6 rounded-2xl border border-slate-200/90"><div class="w-10 h-10 rounded-xl bg-brand-600 text-white font-display font-extrabold flex items-center justify-center mb-4">1</div><h3 class="font-display font-bold text-base mb-2">Verifikasi Lowongan</h3><p class="text-xs sm:text-sm text-slate-600">Tim Gigs Kampus memeriksa identitas UMKM dan kejelasan tugas sebelum lowongan ditayangkan agar bebas penipuan.</p></div>
+      <div class="bg-white p-6 rounded-2xl border border-slate-200/90"><div class="w-10 h-10 rounded-xl bg-brand-600 text-white font-display font-extrabold flex items-center justify-center mb-4">2</div><h3 class="font-display font-bold text-base mb-2">Lamar &amp; Dana Dikunci Escrow</h3><p class="text-xs sm:text-sm text-slate-600">Setelah lamaran diterima, UMKM mengunci dana tugas di Escrow sehingga pembayaranmu sudah terjamin sebelum mulai kerja.</p></div>
+      <div class="bg-white p-6 rounded-2xl border border-slate-200/90"><div class="w-10 h-10 rounded-xl bg-brand-600 text-white font-display font-extrabold flex items-center justify-center mb-4">3</div><h3 class="font-display font-bold text-base mb-2">Kerjakan &amp; Kirim Hasil</h3><p class="text-xs sm:text-sm text-slate-600">Kerjakan tugas 1–3 jam dari kos, lalu unggah file hasil kerja beserta catatan singkat untuk diperiksa UMKM.</p></div>
+      <div class="bg-white p-6 rounded-2xl border border-slate-200/90"><div class="w-10 h-10 rounded-xl bg-emerald-600 text-white font-display font-extrabold flex items-center justify-center mb-4">4</div><h3 class="font-display font-bold text-base mb-2">Dana Cair 100% &amp; Portofolio</h3><p class="text-xs sm:text-sm text-slate-600">Begitu disetujui, dana cair penuh ke saldomu tanpa potongan, dan hasil kerjamu tersimpan sebagai portofolio berating.</p></div>
+    </div>
+  </div>
+</section>
+
+<footer class="py-8 text-center text-xs text-slate-500 border-t border-slate-200 bg-white">© 2026 Gigs Kampus — Micro-gigs untuk mahasiswa &amp; UMKM. Demo prototipe.</footer>
+
+<!-- MODAL LAMAR -->
+<div id="applyModal" class="modal-bg">
+  <div class="bg-white rounded-2xl max-w-xl w-full p-6 sm:p-7 shadow-2xl border border-slate-200 my-auto">
+    <div class="flex items-start justify-between gap-4 mb-4">
+      <div>
+        <div class="flex flex-wrap items-center gap-1.5 mb-1.5">
+          <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md bg-emerald-50 text-emerald-700 text-xs font-bold"><i class="ph-fill ph-shield-check"></i>Lowongan Terverifikasi</span>
+          <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md bg-blue-50 text-brand-700 text-xs font-bold"><i class="ph-fill ph-storefront"></i>Alamat &amp; Toko Terverifikasi</span>
+        </div>
+        <h3 class="font-display font-bold text-xl" id="modalGigTitle"></h3>
+        <p class="text-xs text-slate-500 mt-0.5" id="modalUmkmInfo"></p>
+      </div>
+      <button onclick="closeApplyModal()" class="p-2 rounded-xl text-slate-400 hover:bg-slate-100"><i class="ph-bold ph-x text-lg"></i></button>
+    </div>
+    <div class="bg-slate-50 rounded-xl p-4 border border-slate-200/80 mb-4 space-y-3">
+      <p class="text-xs sm:text-sm text-slate-700 leading-relaxed" id="modalGigDesc"></p>
+      <div class="bg-white p-3.5 rounded-xl border border-slate-200/90 space-y-2">
+        <div class="flex items-start gap-2 text-xs"><i class="ph-fill ph-map-pin text-brand-600 text-base shrink-0 mt-0.5"></i>
+          <div><span class="font-bold text-slate-800 block">Alamat Toko Terverifikasi:</span><span class="text-slate-600" id="modalUmkmAddress"></span>
+          <a id="modalUmkmMapsLink" href="#" target="_blank" rel="noopener" class="inline-flex items-center gap-1 text-brand-600 hover:underline font-semibold ml-1.5">Cek Peta <i class="ph-bold ph-arrow-up-right"></i></a></div></div>
+        <div class="pt-2 border-t border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div class="text-xs"><span class="text-slate-500">Kontak PIC UMKM:</span><strong class="ml-1" id="modalUmkmPhone"></strong></div>
+          <a id="modalUmkmWaBtn" href="#" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold"><i class="ph-bold ph-whatsapp-logo text-sm"></i>Hubungi UMKM via WhatsApp</a>
+        </div>
+      </div>
+      <div class="flex items-center justify-between text-xs sm:text-sm">
+        <span class="text-slate-500">Estimasi Durasi: <strong class="text-slate-800" id="modalGigDuration"></strong></span>
+        <span class="text-slate-500">Terima Bersih: <strong class="text-emerald-700 text-base" id="modalGigReward"></strong></span>
+      </div>
+    </div>
+
+    <div id="modalIncompleteProfileBox" class="hidden mb-5 p-4 rounded-xl bg-amber-50 border border-amber-200 space-y-3">
+      <div class="flex items-start gap-2.5"><i class="ph-fill ph-warning-circle text-amber-600 text-xl shrink-0"></i>
+        <div><h4 class="font-display font-bold text-sm text-amber-900">Profil Pelamar Belum Lengkap</h4><p class="text-xs text-amber-800 mt-0.5">Lengkapi data singkat di bawah sebelum mengirim lamaran.</p></div></div>
+      <div class="grid sm:grid-cols-2 gap-2.5">
+        <input id="quickProfName" placeholder="Nama Lengkap *" class="px-3 py-2 rounded-lg border border-amber-300 bg-white text-xs">
+        <input id="quickProfNim" placeholder="NIM / NPM *" class="px-3 py-2 rounded-lg border border-amber-300 bg-white text-xs">
+        <input id="quickProfCampus" placeholder="Universitas & Jurusan *" class="px-3 py-2 rounded-lg border border-amber-300 bg-white text-xs">
+        <input type="tel" id="quickProfWa" placeholder="No. WhatsApp Aktif *" class="px-3 py-2 rounded-lg border border-amber-300 bg-white text-xs">
+      </div>
+      <button type="button" onclick="saveQuickProfileFromModal()" class="w-full py-2 rounded-lg bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold">Simpan Profil &amp; Lanjutkan Melamar</button>
+    </div>
+
+    <div id="modalCompleteProfileBox" class="mb-4">
+      <div class="flex items-center justify-between mb-1.5"><label class="text-xs font-bold uppercase tracking-wider text-slate-500">Ringkasan Profil Pelamar Otomatis</label><button type="button" onclick="goToEditProfile()" class="text-xs font-bold text-brand-600 hover:underline">Edit Profil</button></div>
+      <div class="p-3.5 rounded-xl border border-brand-200 bg-brand-50/50 space-y-2">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <div id="modalApplicantInitials" class="w-10 h-10 rounded-xl bg-brand-600 text-white font-bold text-sm flex items-center justify-center"></div>
+            <div><p id="modalApplicantName" class="text-sm font-bold"></p><p id="modalApplicantMeta" class="text-xs text-slate-600"></p></div>
+          </div>
+          <span class="text-[11px] font-bold text-brand-700 bg-white px-2.5 py-1 rounded-lg border border-brand-200">Siap Kerja</span>
+        </div>
+        <div id="modalApplicantSkills" class="flex flex-wrap gap-1 pt-1"></div>
+      </div>
+    </div>
+
+    <div id="modalApplicationInputs" class="space-y-3 mb-5">
+      <div><label class="lbl">Ketersediaan Jam Kerja</label>
+        <select id="applyAvailabilityInput" class="inp"><option>Sore ini (15.00 – 18.00 WIB)</option><option>Malam ini (19.00 – 22.00 WIB)</option><option>Besok pagi (08.00 – 11.00 WIB)</option></select></div>
+      <div><label class="lbl">Pesan Pengantar Singkat untuk UMKM</label>
+        <input id="applyNoteInput" class="inp" value="Halo Kak, saya sudah membaca detail tugas dan lokasi toko. Jadwal kuliah saya kosong dan siap langsung mengerjakan."></div>
+    </div>
+    <div class="flex items-center gap-3">
+      <button type="button" onclick="closeApplyModal()" class="flex-1 py-3 rounded-xl border border-slate-200 font-semibold text-sm hover:bg-slate-50">Batal</button>
+      <button type="button" id="confirmApplyBtn" class="flex-1 py-3 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-bold text-sm shadow-md flex items-center justify-center gap-2"><i class="ph-bold ph-lightning"></i>Kirim Lamaran Sekarang</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL SENGKETA -->
+<div id="disputeModal" class="modal-bg">
+  <div class="bg-white rounded-2xl max-w-lg w-full p-6 sm:p-7 shadow-2xl border border-slate-200 my-auto">
+    <div class="flex items-start justify-between gap-4 mb-4">
+      <div><span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md bg-amber-50 text-amber-700 text-xs font-bold mb-1"><i class="ph-fill ph-shield-warning"></i>Perlindungan Escrow Gigs Kampus</span>
+      <h3 class="font-display font-bold text-xl">Bantuan Penyelesaian Sengketa</h3>
+      <p class="text-xs text-slate-500 mt-0.5">Ajukan kendala jika terjadi ketidaksesuaian instruksi, revisi berlebih, atau keterlambatan konfirmasi.</p></div>
+      <button type="button" onclick="closeDisputeModal()" class="p-2 rounded-xl text-slate-400 hover:bg-slate-100"><i class="ph-bold ph-x text-lg"></i></button>
+    </div>
+    <form id="disputeForm" class="space-y-4">
+      <div><label class="lbl">Jenis Kendala *</label>
+        <select id="disputeType" required class="inp"><option>Instruksi tugas berubah setelah dimulai</option><option>UMKM belum merespons hasil pekerjaan</option><option>Permintaan revisi di luar kesepakatan awal</option><option>Kendala pencairan dana Escrow</option></select></div>
+      <div><label class="lbl">Rincian Kejadian &amp; Bukti Singkat *</label><textarea id="disputeDesc" rows="3" required class="inp" placeholder="Jelaskan kronologi singkat agar tim mediator dapat membantu..."></textarea></div>
+      <div class="flex items-center gap-3 pt-1">
+        <button type="button" onclick="closeDisputeModal()" class="flex-1 py-3 rounded-xl border border-slate-200 font-semibold text-sm hover:bg-slate-50">Batal</button>
+        <button type="submit" class="flex-1 py-3 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-bold text-sm">Kirim Laporan Sengketa</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- MODAL PREVIEW PORTOFOLIO -->
+<div id="portfolioPreviewModal" class="modal-bg">
+  <div class="bg-white rounded-2xl max-w-2xl w-full p-6 sm:p-7 shadow-2xl border border-slate-200 my-auto">
+    <div class="flex items-start justify-between gap-4 pb-4 border-b border-slate-200">
+      <div><span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md bg-brand-50 text-brand-700 text-xs font-bold mb-1"><i class="ph-fill ph-file-check"></i>Bukti Portofolio Terverifikasi</span>
+      <h3 class="font-display font-bold text-xl" id="prevModalTitle"></h3><p class="text-xs text-slate-500 mt-0.5" id="prevModalMeta"></p></div>
+      <button onclick="closePortfolioPreviewModal()" class="p-2 rounded-xl text-slate-400 hover:bg-slate-100"><i class="ph-bold ph-x text-lg"></i></button>
+    </div>
+    <div class="py-5 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-3 p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+        <div class="flex items-center gap-3"><div class="w-10 h-10 rounded-xl bg-brand-100 text-brand-700 flex items-center justify-center"><i class="ph-duotone ph-file-doc text-2xl"></i></div>
+          <div><p class="text-xs sm:text-sm font-bold" id="prevModalFileName"></p><p class="text-[11px] text-slate-500" id="prevModalFileInfo"></p></div></div>
+        <span class="px-3 py-1 rounded-lg bg-emerald-100 text-emerald-800 text-xs font-extrabold" id="prevModalReward"></span>
+      </div>
+      <div><span class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">Pratinjau Dokumen / Hasil Pekerjaan</span>
+        <div id="prevModalVisualContent" class="rounded-xl border border-slate-200 bg-slate-900 text-slate-100 p-4 sm:p-5 overflow-x-auto"></div></div>
+      <div class="grid sm:grid-cols-2 gap-3">
+        <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80"><span class="block text-[11px] font-bold uppercase text-slate-500 mb-1">Catatan Pengiriman Mahasiswa</span><p class="text-xs text-slate-700" id="prevModalStudentNote"></p></div>
+        <div class="p-3.5 rounded-xl bg-emerald-50/70 border border-emerald-200">
+          <div class="flex items-center justify-between mb-1"><span class="text-[11px] font-bold uppercase text-emerald-800">Rating &amp; Feedback UMKM</span><span class="text-xs font-extrabold text-amber-500" id="prevModalRating"></span></div>
+          <p class="text-xs font-semibold text-emerald-800 mb-1" id="prevModalQualitySummary"></p><p class="text-xs text-emerald-950 italic" id="prevModalUmkmFeedback"></p>
+        </div>
+      </div>
+    </div>
+    <div class="pt-3 border-t border-slate-200 flex justify-end"><button type="button" onclick="closePortfolioPreviewModal()" class="px-5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-bold">Tutup Pratinjau</button></div>
+  </div>
+</div>
+
+<script>
+// ==========================================
+// 1. DATA & STATE
+// ==========================================
+const CATEGORY_ICON = {
+  "Input Data": "ph-table", "Transkrip Rekaman Suara": "ph-microphone",
+  "Desain Konten Sederhana": "ph-paint-brush", "Moderasi Komentar Media Sosial": "ph-chats-circle"
+};
+
+const gigsData = [
+  { id: 1, title: "Input Data Penjualan Kedai Kopi (120 baris)", umkm: "Kopi Margonda", rating: 4.9, category: "Input Data", duration: 2, reward: 150000, order: 6,
+    desc: "Memindahkan 120 nota penjualan dari foto ke Google Sheets sesuai template yang disediakan.",
+    address: "Jl. Margonda Raya No. 45, Depok", phone: "0812-3456-7801" },
+  { id: 2, title: "Transkrip Wawancara Pelanggan 45 Menit", umkm: "Roti Bakar Pak Jaya", rating: 4.8, category: "Transkrip Rekaman Suara", duration: 3, reward: 180000, order: 5,
+    desc: "Mengetik ulang rekaman wawancara pelanggan secara verbatim dengan penanda waktu.",
+    address: "Jl. Kemiri Raya No. 12, Depok", phone: "0812-3456-7802" },
+  { id: 3, title: "Desain 3 Slide Carousel Promo Instagram", umkm: "Thrift Corner Kukusan", rating: 4.7, category: "Desain Konten Sederhana", duration: 2, reward: 120000, order: 4,
+    desc: "Membuat 3 slide carousel promo akhir bulan memakai Canva dengan brand kit yang sudah ada.",
+    address: "Jl. Kukusan Teknik No. 8, Depok", phone: "0812-3456-7803" },
+  { id: 4, title: "Moderasi & Balas Komentar Instagram Toko", umkm: "Seblak Teh Rani", rating: 4.9, category: "Moderasi Komentar Media Sosial", duration: 1, reward: 75000, order: 3,
+    desc: "Membalas dan memilah komentar pelanggan sesuai panduan jawaban, serta menandai calon pembeli.",
+    address: "Jl. Raya Sawangan No. 21, Depok", phone: "0812-3456-7804" },
+  { id: 5, title: "Rekap Stok Barang Gudang ke Spreadsheet", umkm: "Toko Kelontong Berkah", rating: 4.6, category: "Input Data", duration: 1, reward: 90000, order: 2,
+    desc: "Merapikan data stok dari catatan tulis tangan ke spreadsheet dengan kolom kode, nama, dan jumlah.",
+    address: "Jl. Pondok Cina No. 3, Depok", phone: "0812-3456-7805" },
+  { id: 6, title: "Transkrip Podcast Kuliner Lokal 30 Menit", umkm: "Warung Nusantara", rating: 4.8, category: "Transkrip Rekaman Suara", duration: 2, reward: 140000, order: 1,
+    desc: "Mentranskrip satu episode podcast kuliner berdurasi 30 menit lengkap dengan nama pembicara.",
+    address: "Jl. Margonda Raya No. 102, Depok", phone: "0812-3456-7806" }
+];
+
+const studentState = {
+  profile: {
+    name: "Muhammad Riffat Fadhilah", nim: "2640040215", campus: "Universitas Indonesia - Sistem Informasi",
+    semester: "Semester 2", wa: "081288990011",
+    skills: ["Input Data", "Transkrip Rekaman Suara", "Desain Konten Sederhana"],
+    bio: "Mahasiswa perantau teliti & terbiasa mengolah data Excel, transkrip wawancara, serta desain Canva."
+  },
+  totalEarnings: 425000,
+  activeGigs: [
+    { id: 9001, gigId: 3, title: "Desain 3 Slide Carousel Promo Instagram", umkm: "Thrift Corner Kukusan",
+      category: "Desain Konten Sederhana", duration: 2, reward: 120000, status: "working" }
+  ],
+  completedGigs: [
+    { id: 8001, title: "Input Data Penjualan Mingguan", umkm: "Kopi Margonda", category: "Input Data", reward: 150000, date: "3 hari lalu",
+      fileName: "Rekap_Penjualan_Final.xlsx", fileSize: "84.2 KB", studentNote: "Seluruh 120 baris sudah divalidasi dan dicek ulang.",
+      umkmRatingToStudent: 5, qualityScore: 5.0, qualityBreakdown: "Format file sesuai, catatan lengkap, kategori cocok.",
+      umkmReview: "Rapi dan teliti, tidak ada salah input sama sekali!", studentRatingToUmkm: 5, ratedByStudent: true },
+    { id: 8002, title: "Transkrip Wawancara Pelanggan Kafe", umkm: "Roti Bakar Pak Jaya", category: "Transkrip Rekaman Suara", reward: 275000, date: "1 minggu lalu",
+      fileName: "Transkrip_Verbatim.docx", fileSize: "212 KB", studentNote: "Lengkap dengan penanda waktu tiap pergantian pembicara.",
+      umkmRatingToStudent: 5, qualityScore: 5.0, qualityBreakdown: "Format file sesuai, catatan lengkap, kategori cocok.",
+      umkmReview: "Transkrip sangat akurat dan cepat selesai. Terima kasih!", studentRatingToUmkm: 0, ratedByStudent: false }
+  ]
+};
+const filterState = { search: "", duration: "all", sort: "newest", category: "all" };
+
+// ==========================================
+// 2. UTILITAS
+// ==========================================
+const $ = id => document.getElementById(id);
+function esc(s) { return String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])); }
+function formatRupiah(n) { return "Rp" + Number(n || 0).toLocaleString("id-ID"); }
+function initialsOf(name) { return (name || "?").trim().split(/\s+/).slice(0, 2).map(w => w[0]).join("").toUpperCase(); }
+function normalizeWa(n) { n = String(n).replace(/\D/g, ""); return n.startsWith("0") ? "62" + n.slice(1) : n; }
+
+function showToast(title, message, type = "success") {
+  const el = document.createElement("div");
+  const color = type === "info" ? "bg-brand-600" : "bg-emerald-600";
+  const icon = type === "info" ? "ph-info" : "ph-check-circle";
+  el.className = "pointer-events-auto bg-white border border-slate-200 shadow-xl rounded-2xl p-4 flex items-start gap-3 transition-all duration-300 opacity-0 translate-y-2";
+  el.innerHTML = `<div class="w-9 h-9 rounded-xl ${color} text-white flex items-center justify-center shrink-0"><i class="ph-bold ${icon} text-lg"></i></div>
+    <div><p class="text-sm font-bold text-slate-900">${esc(title)}</p><p class="text-xs text-slate-600 mt-0.5 leading-relaxed">${esc(message)}</p></div>`;
+  $("toastContainer").appendChild(el);
+  requestAnimationFrame(() => el.classList.remove("opacity-0", "translate-y-2"));
+  setTimeout(() => { el.classList.add("opacity-0"); setTimeout(() => el.remove(), 300); }, 4500);
+}
+function showModal(id) { const m = $(id); m.classList.remove("hidden"); m.classList.add("flex"); }
+function hideModal(id) { const m = $(id); m.classList.add("hidden"); m.classList.remove("flex"); }
+function skillChips(skills) {
+  return (skills || []).map(s => `<span class="px-2 py-0.5 rounded-md bg-brand-50 border border-brand-200 text-brand-700 text-[10px] font-bold">${esc(s)}</span>`).join("");
+}
+function profileComplete() {
+  const p = studentState.profile;
+  return !!(p.name && p.nim && p.campus && p.wa);
+}
+
+// ==========================================
+// 3. LOGIN & PROFIL
+// ==========================================
+function openLoginModal() {
+  const p = studentState.profile;
+  $("loginFullName").value = p.name || ""; $("loginNim").value = p.nim || "";
+  $("loginCampus").value = p.campus || ""; $("loginSemester").value = p.semester || "";
+  $("loginWhatsapp").value = p.wa || ""; $("loginBio").value = p.bio || "";
+  document.querySelectorAll(".login-skill-cb").forEach(cb => cb.checked = (p.skills || []).includes(cb.value));
+  showModal("loginOnboardingModal");
+}
+function fillDemoStudentLogin() {
+  $("loginFullName").value = "Muhammad Riffat Fadhilah"; $("loginNim").value = "2640040215";
+  $("loginCampus").value = "Universitas Indonesia - Sistem Informasi"; $("loginSemester").value = "Semester 2";
+  $("loginWhatsapp").value = "081288990011";
+  $("loginBio").value = "Mahasiswa perantau teliti & terbiasa mengolah data Excel, transkrip wawancara, serta desain Canva.";
+  document.querySelectorAll(".login-skill-cb").forEach(cb => cb.checked = ["Input Data", "Transkrip Rekaman Suara", "Desain Konten Sederhana"].includes(cb.value));
+}
+$("loginProfileForm").addEventListener("submit", e => {
+  e.preventDefault();
+  const skills = [...document.querySelectorAll(".login-skill-cb:checked")].map(c => c.value);
+  if (!skills.length) { showToast("Pilih Keahlian", "Pilih minimal 1 keahlian utama.", "info"); return; }
+  Object.assign(studentState.profile, {
+    name: $("loginFullName").value.trim(), nim: $("loginNim").value.trim(), campus: $("loginCampus").value.trim(),
+    semester: $("loginSemester").value, wa: $("loginWhatsapp").value.trim(), skills, bio: $("loginBio").value.trim()
+  });
+  hideModal("loginOnboardingModal");
+  syncProfileUI();
+  goToDashboardTop();
+  showToast("Profil Tersimpan", `Selamat datang, ${studentState.profile.name.split(" ")[0]}! Kamu siap melamar tugas.`);
+});
+
+function syncProfileUI() {
+  const p = studentState.profile;
+  $("profileAvatarInitials").textContent = initialsOf(p.name);
+  $("profileDisplayName").textContent = p.name || "-";
+  $("profileDisplayCampus").textContent = `${p.campus || "-"} (${p.semester || "-"})`;
+  $("profileDisplayNim").textContent = p.nim || "-";
+  $("profileDisplayWa").textContent = p.wa || "-";
+  $("profileDisplaySkills").innerHTML = skillChips(p.skills);
+  $("profileDisplayBio").textContent = p.bio || "Belum ada bio.";
+  const scores = studentState.completedGigs.map(c => Number(c.qualityScore || c.umkmRatingToStudent || 5));
+  const avg = scores.length ? scores.reduce((a, b) => a + b, 0) / scores.length : 0;
+  $("profileAvgQualityRating").textContent = scores.length ? `${avg.toFixed(1)} / 5.0` : "Belum ada rating";
+}
+function toggleEditProfilePanel(force) {
+  const panel = $("editProfilePanel");
+  const open = typeof force === "boolean" ? force : panel.classList.contains("hidden");
+  panel.classList.toggle("hidden", !open);
+  $("toggleEditProfileLabel").textContent = open ? "Tutup Edit Profil" : "Edit Profil";
+  if (open) {
+    const p = studentState.profile;
+    $("profFullName").value = p.name || ""; $("profNim").value = p.nim || ""; $("profSemester").value = p.semester || "";
+    $("profCampus").value = p.campus || ""; $("profWhatsapp").value = p.wa || ""; $("profBio").value = p.bio || "";
+    document.querySelectorAll(".prof-skill-cb").forEach(cb => cb.checked = (p.skills || []).includes(cb.value));
+    panel.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  }
+}
+$("studentProfileForm").addEventListener("submit", e => {
+  e.preventDefault();
+  const skills = [...document.querySelectorAll(".prof-skill-cb:checked")].map(c => c.value);
+  if (!skills.length) { showToast("Pilih Keahlian", "Pilih minimal 1 keahlian utama.", "info"); return; }
+  Object.assign(studentState.profile, {
+    name: $("profFullName").value.trim(), nim: $("profNim").value.trim(), campus: $("profCampus").value.trim(),
+    semester: $("profSemester").value, wa: $("profWhatsapp").value.trim(), skills, bio: $("profBio").value.trim()
+  });
+  syncProfileUI(); toggleEditProfilePanel(false);
+  showToast("Profil Diperbarui", "Perubahan profil pelamar berhasil disimpan.");
+});
+
+// ==========================================
+// 4. MARKETPLACE: FILTER, KARTU, LAMAR
+// ==========================================
+function getFilteredGigs() {
+  const q = filterState.search.toLowerCase();
+  let list = gigsData.filter(g =>
+    (filterState.category === "all" || g.category === filterState.category) &&
+    (filterState.duration === "all" || g.duration === Number(filterState.duration)) &&
+    (!q || [g.title, g.umkm, g.category, g.desc].join(" ").toLowerCase().includes(q)));
+  if (filterState.sort === "highest") list.sort((a, b) => b.reward - a.reward);
+  else if (filterState.sort === "shortest") list.sort((a, b) => a.duration - b.duration);
+  else list.sort((a, b) => b.order - a.order);
+  return list;
+}
+function renderGigs() {
+  const list = getFilteredGigs();
+  $("gigCount").textContent = list.length;
+  $("emptyGigsState").classList.toggle("hidden", list.length > 0);
+  $("gigsGrid").innerHTML = list.map(g => {
+    const applied = studentState.activeGigs.some(a => a.gigId === g.id);
+    return `<article class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm hover:shadow-md hover:border-brand-300 transition-all flex flex-col">
+      <div class="flex items-center justify-between mb-3">
+        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-brand-50 text-brand-700 text-[11px] font-bold"><i class="ph-bold ${CATEGORY_ICON[g.category]}"></i>${esc(g.category)}</span>
+        <span class="inline-flex items-center gap-1 text-[11px] font-bold text-emerald-700"><i class="ph-fill ph-shield-check"></i>Terverifikasi</span>
+      </div>
+      <h3 class="font-display font-bold text-base leading-snug mb-1">${esc(g.title)}</h3>
+      <p class="text-xs text-slate-500 mb-2 flex items-center gap-1"><i class="ph-fill ph-storefront text-brand-600"></i>${esc(g.umkm)} • <i class="ph-fill ph-star text-amber-400"></i>${g.rating}</p>
+      <p class="text-xs text-slate-600 leading-relaxed mb-4 flex-1">${esc(g.desc)}</p>
+      <div class="flex items-end justify-between pt-3 border-t border-slate-100">
+        <div><span class="block text-[10px] font-bold uppercase text-slate-400">Bayaran Bersih</span><span class="font-display font-extrabold text-lg text-emerald-700">${formatRupiah(g.reward)}</span>
+          <span class="block text-[11px] text-slate-500 flex items-center gap-1"><i class="ph ph-clock"></i>${g.duration} jam</span></div>
+        ${applied
+          ? `<span class="px-4 py-2 rounded-xl bg-slate-100 text-slate-500 text-xs font-bold">Sudah Dilamar</span>`
+          : `<button onclick="openApplyModal(${g.id})" class="px-4 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold shadow-sm flex items-center gap-1.5"><i class="ph-bold ph-lightning"></i>Lamar</button>`}
+      </div></article>`;
+  }).join("");
+}
+function resetFilters() {
+  Object.assign(filterState, { search: "", duration: "all", sort: "newest", category: "all" });
+  $("searchInput").value = ""; $("durationFilter").value = "all"; $("sortFilter").value = "newest";
+  updateCategoryButtons(); renderGigs();
+}
+function updateCategoryButtons() {
+  document.querySelectorAll(".cat-btn").forEach(b => {
+    const on = b.dataset.category === filterState.category;
+    b.className = `cat-btn shrink-0 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all ${on ? "bg-brand-600 text-white" : "bg-slate-100 text-slate-600 hover:bg-slate-200/70"}`;
+  });
+}
+$("searchInput").addEventListener("input", e => { filterState.search = e.target.value.trim(); renderGigs(); });
+$("durationFilter").addEventListener("change", e => { filterState.duration = e.target.value; renderGigs(); });
+$("sortFilter").addEventListener("change", e => { filterState.sort = e.target.value; renderGigs(); });
+$("categoryButtons").addEventListener("click", e => {
+  const btn = e.target.closest(".cat-btn"); if (!btn) return;
+  filterState.category = btn.dataset.category; updateCategoryButtons(); renderGigs();
+});
+
+let currentApplyGigId = null;
+function refreshApplyProfileBoxes() {
+  const ok = profileComplete(), p = studentState.profile;
+  $("modalIncompleteProfileBox").classList.toggle("hidden", ok);
+  $("modalCompleteProfileBox").classList.toggle("hidden", !ok);
+  $("modalApplicationInputs").classList.toggle("hidden", !ok);
+  $("confirmApplyBtn").disabled = !ok;
+  $("confirmApplyBtn").classList.toggle("opacity-50", !ok);
+  if (ok) {
+    $("modalApplicantInitials").textContent = initialsOf(p.name);
+    $("modalApplicantName").textContent = p.name;
+    $("modalApplicantMeta").textContent = `NIM: ${p.nim} • ${p.campus} (${p.semester || "-"})`;
+    $("modalApplicantSkills").innerHTML = skillChips(p.skills);
+  }
+}
+function openApplyModal(gigId) {
+  const g = gigsData.find(x => x.id === gigId); if (!g) return;
+  currentApplyGigId = gigId;
+  $("modalGigTitle").textContent = g.title;
+  $("modalUmkmInfo").textContent = `${g.umkm} • Rating ${g.rating}`;
+  $("modalGigDesc").textContent = g.desc;
+  $("modalUmkmAddress").textContent = g.address;
+  $("modalUmkmMapsLink").href = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(g.umkm + " " + g.address);
+  $("modalUmkmPhone").textContent = g.phone;
+  $("modalUmkmWaBtn").href = `https://wa.me/${normalizeWa(g.phone)}?text=` + encodeURIComponent(`Halo Kak, saya tertarik dengan tugas "${g.title}" di Gigs Kampus.`);
+  $("modalGigDuration").textContent = `${g.duration} Jam`;
+  $("modalGigReward").textContent = formatRupiah(g.reward);
+  refreshApplyProfileBoxes();
+  showModal("applyModal");
+}
+function closeApplyModal() { hideModal("applyModal"); currentApplyGigId = null; }
+function saveQuickProfileFromModal() {
+  const name = $("quickProfName").value.trim(), nim = $("quickProfNim").value.trim(),
+        campus = $("quickProfCampus").value.trim(), wa = $("quickProfWa").value.trim();
+  if (!name || !nim || !campus || !wa) { showToast("Data Belum Lengkap", "Isi semua kolom bertanda * terlebih dahulu.", "info"); return; }
+  Object.assign(studentState.profile, { name, nim, campus, wa });
+  syncProfileUI(); refreshApplyProfileBoxes();
+  showToast("Profil Disimpan", "Sekarang kamu bisa mengirim lamaran.");
+}
+function goToEditProfile() {
+  closeApplyModal();
+  $("profil-mahasiswa").scrollIntoView({ behavior: "smooth" });
+  toggleEditProfilePanel(true);
+}
+$("confirmApplyBtn").addEventListener("click", () => {
+  const g = gigsData.find(x => x.id === currentApplyGigId);
+  if (!g || !profileComplete()) return;
+  if (studentState.activeGigs.some(a => a.gigId === g.id)) { closeApplyModal(); return; }
+  studentState.activeGigs.unshift({ id: Date.now(), gigId: g.id, title: g.title, umkm: g.umkm, category: g.category, duration: g.duration, reward: g.reward, status: "working" });
+  closeApplyModal(); renderGigs(); renderStudentDashboard();
+  showToast("Lamaran Diterima!", `${g.umkm} menerima lamaranmu. Dana ${formatRupiah(g.reward)} terkunci di Escrow — silakan mulai bekerja.`);
+  $("profil-mahasiswa").scrollIntoView({ behavior: "smooth" });
+});
+
+// ==========================================
+// 5. DASHBOARD: SUBMIT, REVIEW, PORTOFOLIO
+// ==========================================
+function formatFileSize(bytes) {
+  if (!bytes) return "1.2 MB";
+  if (bytes < 1024) return bytes + " B";
+  if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + " KB";
+  return (bytes / (1024 * 1024)).toFixed(2) + " MB";
+}
+const EXT_BY_CATEGORY = {
+  "Input Data": ["xlsx", "xls", "csv"], "Transkrip Rekaman Suara": ["docx", "pdf", "txt"],
+  "Desain Konten Sederhana": ["png", "jpg", "jpeg", "pdf", "zip"], "Moderasi Komentar Media Sosial": ["xlsx", "csv", "pdf", "png", "docx"]
+};
+function evaluateWorkQualityScore(gig, file, note) {
+  let score = 3.5; const notes = [];
+  const ext = file && file.name ? file.name.split(".").pop().toLowerCase() : "";
+  if ((EXT_BY_CATEGORY[gig.category] || []).includes(ext)) { score += 0.5; notes.push("Format file sesuai kategori"); } else notes.push("Format file kurang sesuai kategori");
+  if (file && file.sizeBytes > 20 * 1024) { score += 0.5; notes.push("ukuran file memadai"); } else notes.push("isi file tampak tipis");
+  if (note && note.trim().length > 30) { score += 0.5; notes.push("catatan hasil kerja detail"); } else notes.push("catatan singkat");
+  score = Math.min(5, score);
+  return { score, stars: Math.max(1, Math.min(5, Math.round(score))), summary: notes.join(", ") + "." };
+}
+
+function handleSubmitWorkFile(event, gigId) {
+  event.preventDefault();
+  const gig = studentState.activeGigs.find(g => g.id === gigId); if (!gig) return;
+  const fileInput = $(`workFile_${gigId}`), noteInput = $(`workNote_${gigId}`);
+  if (!fileInput.files || !fileInput.files.length) { showToast("Pilih File Hasil Pekerjaan", "Silakan unggah file hasil pekerjaanmu terlebih dahulu.", "info"); return; }
+  const file = fileInput.files[0];
+  gig.status = "submitted"; gig.revisionMessage = "";
+  gig.submittedFile = { name: file.name, size: formatFileSize(file.size), sizeBytes: file.size || 50000, type: file.type || "Dokumen Digital" };
+  gig.submittedNote = noteInput.value.trim() || "Hasil pekerjaan telah selesai dikerjakan sesuai instruksi.";
+  renderStudentDashboard();
+  showToast("File Hasil Kerja Terkirim!", `File "${file.name}" dikirim ke ${gig.umkm}. Dana ${formatRupiah(gig.reward)} cair setelah UMKM menyetujui.`, "info");
+}
+function approveWorkAsUmkm(gigId) {
+  const idx = studentState.activeGigs.findIndex(g => g.id === gigId); if (idx === -1) return;
+  const gig = studentState.activeGigs[idx];
+  const fb = $(`umkmFeedbackInput_${gigId}`);
+  const feedback = fb && fb.value.trim() ? fb.value.trim() : "Hasil pekerjaan rapi, lengkap, dan sesuai instruksi! Terima kasih banyak.";
+  const q = evaluateWorkQualityScore(gig, gig.submittedFile, gig.submittedNote);
+  studentState.activeGigs.splice(idx, 1);
+  studentState.totalEarnings += gig.reward;
+  studentState.completedGigs.unshift({
+    id: Date.now(), title: gig.title, umkm: gig.umkm, category: gig.category || "Input Data", reward: gig.reward, date: "Hari ini",
+    fileName: gig.submittedFile ? gig.submittedFile.name : "Hasil_Pekerjaan_Final.pdf", fileSize: gig.submittedFile ? gig.submittedFile.size : "1.1 MB",
+    studentNote: gig.submittedNote, umkmRatingToStudent: q.stars, qualityScore: q.score, qualityBreakdown: q.summary,
+    umkmReview: feedback, studentRatingToUmkm: 0, ratedByStudent: false
+  });
+  syncProfileUI(); renderGigs(); renderStudentDashboard();
+  showToast(`Disetujui (Skor ${q.score.toFixed(1)}/5.0) & Dana Cair!`, `${gig.umkm} menyetujui hasil kerjamu. Bayaran bersih ${formatRupiah(gig.reward)} masuk ke saldomu!`);
+}
+function requestRevisionAsUmkm(gigId) {
+  const gig = studentState.activeGigs.find(g => g.id === gigId); if (!gig) return;
+  const fb = $(`umkmFeedbackInput_${gigId}`);
+  gig.revisionMessage = fb && fb.value.trim() ? fb.value.trim() : "Mohon sesuaikan kembali beberapa bagian hasil pekerjaan sesuai catatan awal.";
+  gig.status = "working";
+  renderStudentDashboard();
+  showToast("Permintaan Revisi Dikirim", `${gig.umkm} meminta penyesuaian. Dana Escrow tetap aman hingga hasil disetujui.`, "info");
+}
+
+function renderStudentDashboard() {
+  const bal = formatRupiah(studentState.totalEarnings);
+  $("dashboardTotalEarnings").textContent = bal;
+  $("navBalanceDisplay").textContent = `Saldo: ${bal}`;
+  $("mobileBalanceDisplay").textContent = `Saldo Mahasiswa: ${bal}`;
+  $("profileCompletedBadge").textContent = `(${studentState.completedGigs.length} Portofolio Selesai)`;
+  $("activeApplicationsCount").textContent = studentState.activeGigs.length;
+
+  const activeList = $("activeApplicationsList");
+  if (!studentState.activeGigs.length) {
+    activeList.innerHTML = `<div class="p-5 rounded-xl bg-slate-50 border border-slate-200/80 text-center text-xs sm:text-sm text-slate-500">Belum ada tugas aktif. Pilih lowongan di bagian <strong>"Cari Gigs"</strong> untuk mulai bekerja dan mengumpulkan portofolio!</div>`;
+  } else {
+    activeList.innerHTML = studentState.activeGigs.map(item => item.status === "working" ? `
+      <div class="p-4 sm:p-5 rounded-2xl border border-brand-200 bg-brand-50/40 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div><div class="flex flex-wrap items-center gap-2 mb-1"><span class="px-2.5 py-0.5 rounded-md bg-brand-600 text-white text-[11px] font-bold">Tahap 1: Sedang Dikerjakan</span><span class="text-xs text-slate-500">${esc(item.umkm)} • ${item.duration} Jam</span></div>
+            <h4 class="font-display font-bold text-base">${esc(item.title)}</h4></div>
+          <div class="sm:text-right"><span class="block text-[10px] font-bold uppercase text-slate-500">Escrow Terkunci</span><span class="font-display font-extrabold text-base text-brand-700">${formatRupiah(item.reward)}</span></div>
+        </div>
+        ${item.revisionMessage ? `<div class="p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-900 flex items-start gap-2"><i class="ph-fill ph-warning-circle text-amber-600 text-base shrink-0"></i><div><strong>Catatan Revisi UMKM:</strong> ${esc(item.revisionMessage)}</div></div>` : ""}
+        <form onsubmit="handleSubmitWorkFile(event, ${item.id})" class="bg-white p-4 rounded-xl border border-slate-200 space-y-3">
+          <div><label class="lbl">Unggah File Hasil Pekerjaan (.pdf, .xlsx, .docx, .png, .zip) *</label>
+            <input type="file" id="workFile_${item.id}" required class="w-full text-xs text-slate-600 file:mr-3 file:py-2 file:px-3.5 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-brand-50 file:text-brand-700 hover:file:bg-brand-100 border border-slate-200 rounded-xl p-1.5 cursor-pointer"></div>
+          <div><label class="lbl">Catatan Pengiriman untuk UMKM</label>
+            <input type="text" id="workNote_${item.id}" placeholder="Contoh: Halo Kak, file hasil kerja sudah selesai saya rapikan sesuai format..." class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-xs focus:outline-none focus:border-brand-600"></div>
+          <div class="flex items-center justify-between gap-3 pt-1">
+            <span class="text-[11px] text-slate-500 flex items-center gap-1"><i class="ph-fill ph-lock-key text-brand-600"></i>Dana cair setelah UMKM cek hasil</span>
+            <button type="submit" class="px-4 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold flex items-center gap-1.5 shrink-0"><i class="ph-bold ph-paper-plane-tilt"></i>Kirim Hasil Pekerjaan</button>
+          </div>
+        </form>
+      </div>` : `
+      <div class="p-4 sm:p-5 rounded-2xl border border-amber-300 bg-amber-50/40 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div><div class="flex flex-wrap items-center gap-2 mb-1"><span class="px-2.5 py-0.5 rounded-md bg-amber-500 text-white text-[11px] font-bold flex items-center gap-1"><i class="ph-bold ph-hourglass-medium"></i>Tahap 2: Menunggu Review UMKM</span><span class="text-xs text-slate-500">${esc(item.umkm)}</span></div>
+            <h4 class="font-display font-bold text-base">${esc(item.title)}</h4></div>
+          <div class="sm:text-right"><span class="block text-[10px] font-bold uppercase text-amber-700">Menunggu Persetujuan</span><span class="font-display font-extrabold text-base">${formatRupiah(item.reward)}</span></div>
+        </div>
+        <div class="p-3.5 rounded-xl bg-white border border-slate-200 flex items-center justify-between gap-3">
+          <div class="flex items-center gap-3"><div class="w-9 h-9 rounded-lg bg-brand-100 text-brand-700 flex items-center justify-center shrink-0"><i class="ph-bold ph-file-arrow-up text-lg"></i></div>
+            <div><p class="text-xs font-bold">${esc(item.submittedFile.name)} <span class="font-normal text-slate-400">(${esc(item.submittedFile.size)})</span></p><p class="text-[11px] text-slate-500 italic">"${esc(item.submittedNote)}"</p></div></div>
+          <span class="text-[11px] font-semibold text-brand-700 bg-brand-50 px-2.5 py-1 rounded-lg shrink-0">Terkirim</span>
+        </div>
+        <div class="p-4 rounded-xl bg-slate-900 text-white space-y-3">
+          <div class="flex items-center justify-between"><span class="text-[11px] font-bold uppercase tracking-wider text-brand-300 flex items-center gap-1.5"><i class="ph-fill ph-storefront"></i>Simulasi Panel Review Pemberi Kerja (${esc(item.umkm)})</span><span class="text-[10px] px-2 py-0.5 rounded bg-slate-800 text-slate-300">Demo Interaktif</span></div>
+          <p class="text-xs text-slate-300">Periksa file hasil kerja di atas. Jika sudah cocok, berikan feedback dan setujui agar dana Escrow ditransfer ke mahasiswa.</p>
+          <input type="text" id="umkmFeedbackInput_${item.id}" value="Hasil pekerjaan rapi, lengkap, dan sesuai instruksi! Terima kasih banyak." class="w-full px-3.5 py-2 rounded-xl bg-slate-800 border border-slate-700 text-xs text-white focus:outline-none focus:border-brand-400">
+          <div class="flex flex-col sm:flex-row gap-2 pt-1">
+            <button type="button" onclick="requestRevisionAsUmkm(${item.id})" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold">Minta Revisi</button>
+            <button type="button" onclick="approveWorkAsUmkm(${item.id})" class="flex-1 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold flex items-center justify-center gap-1.5"><i class="ph-bold ph-check-circle text-base"></i>Setujui Hasil &amp; Transfer ${formatRupiah(item.reward)}</button>
+          </div>
+        </div>
+      </div>`).join("");
+  }
+
+  $("completedPortfolioList").innerHTML = studentState.completedGigs.map(item => {
+    const qScore = Number(item.qualityScore || item.umkmRatingToStudent || 5).toFixed(1);
+    const starCount = item.umkmRatingToStudent || Math.max(1, Math.min(5, Math.round(Number(qScore))));
+    return `<div class="p-4 sm:p-5 rounded-xl border border-slate-200 bg-slate-50/60 space-y-3">
+      <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-2.5">
+        <div><div class="flex flex-wrap items-center gap-2 mb-1"><span class="px-2 py-0.5 rounded bg-brand-50 text-brand-700 border border-brand-200 text-[10px] font-bold">${esc(item.category)}</span><span class="text-xs text-slate-500">${esc(item.umkm)} • Selesai ${esc(item.date)}</span></div>
+          <h4 class="font-display font-bold text-sm sm:text-base">${esc(item.title)}</h4>
+          <p class="text-[11px] text-slate-500 mt-1 flex items-center gap-1.5"><i class="ph-fill ph-file-text text-brand-600"></i>File Disubmit: <strong class="text-slate-700">${esc(item.fileName)}</strong> (${esc(item.fileSize)})</p></div>
+        <div class="flex sm:flex-col items-center sm:items-end justify-between gap-2 shrink-0">
+          <span class="px-3 py-1 rounded-lg bg-emerald-100 text-emerald-800 text-xs font-extrabold">+${formatRupiah(item.reward)} (100% Cair)</span>
+          <button type="button" onclick="openPortfolioPreview(${item.id})" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white hover:bg-brand-50 text-brand-700 border border-brand-200 text-xs font-bold"><i class="ph-bold ph-eye"></i>Lihat Hasil Pekerjaan</button>
+        </div>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-3 pt-2 border-t border-slate-200/80">
+        <div class="bg-white p-3 rounded-xl border border-slate-200/80 space-y-1">
+          <div class="flex items-center justify-between gap-2"><span class="text-[11px] font-bold text-slate-500 uppercase">Rating Kualitas (${qScore}/5.0)</span><span class="text-xs font-bold text-amber-500">${"★".repeat(starCount)}${"☆".repeat(5 - starCount)}</span></div>
+          <p class="text-[11px] font-medium text-brand-700">${esc(item.qualityBreakdown || "Terverifikasi dari file & catatan hasil kerja.")}</p>
+          <p class="text-xs text-slate-600 italic">"${esc(item.umkmReview)}"</p>
+        </div>
+        <div class="bg-white p-3 rounded-xl border border-slate-200/80 flex flex-col justify-between">
+          <span class="text-[11px] font-bold text-slate-500 uppercase mb-1">Penilaianmu untuk UMKM</span>
+          ${item.ratedByStudent
+            ? `<div class="flex items-center justify-between"><span class="text-xs text-slate-700 font-medium">Terverifikasi Bayar Tepat Waktu</span><span class="text-xs font-bold text-amber-500">${"★".repeat(item.studentRatingToUmkm)}</span></div>`
+            : `<div class="flex items-center justify-between gap-2"><span class="text-xs text-slate-500">Beri rating UMKM:</span><div class="flex items-center gap-1">${[1, 2, 3, 4, 5].map(s => `<button onclick="rateUmkm(${item.id}, ${s})" class="w-7 h-6 rounded bg-amber-50 hover:bg-amber-400 text-amber-500 hover:text-white text-xs font-bold transition-colors" title="Beri ${s} Bintang">${s}★</button>`).join("")}</div></div>`}
+        </div>
+      </div></div>`;
+  }).join("");
+  syncProfileUI();
+}
+
+// ==========================================
+// 6. PREVIEW PORTOFOLIO
+// ==========================================
+function buildCategoryVisualMockup(item) {
+  const u = esc(item.umkm);
+  if (item.category === "Input Data") return `<div class="text-xs font-mono space-y-2">
+    <div class="flex items-center justify-between text-emerald-400 pb-2 border-b border-slate-700"><span>SHEET: Rekap_Data_Terverifikasi_Final</span><span>Status: 100% Validated</span></div>
+    <table class="w-full text-left text-[11px]"><thead><tr class="text-slate-400 border-b border-slate-700"><th class="py-1.5 pr-3">No</th><th class="pr-3">Kode Item</th><th class="pr-3">Kategori</th><th class="text-right">Nominal / Qty</th></tr></thead>
+    <tbody class="divide-y divide-slate-800 text-slate-200">
+    <tr><td class="py-1.5">001</td><td>INV-2026-1101</td><td>Produk Utama</td><td class="text-right text-emerald-400">Rp45.000 (3 pcs)</td></tr>
+    <tr><td class="py-1.5">002</td><td>INV-2026-1102</td><td>Paket Hemat</td><td class="text-right text-emerald-400">Rp78.000 (2 pcs)</td></tr>
+    <tr><td class="py-1.5">003</td><td>INV-2026-1103</td><td>Add-on Menu</td><td class="text-right text-emerald-400">Rp24.000 (4 pcs)</td></tr></tbody></table>
+    <p class="text-[11px] text-slate-400 pt-1">* Menampilkan 3 dari 120 baris data yang telah disubmit ke ${u}.</p></div>`;
+  if (item.category === "Transkrip Rekaman Suara") return `<div class="text-xs space-y-2.5 leading-relaxed">
+    <div class="flex items-center justify-between text-brand-300 pb-2 border-b border-slate-700 font-mono text-[11px]"><span>DOKUMEN TRANSKRIP VERBATIM</span><span>Durasi Audio: 45:12</span></div>
+    <p><span class="text-amber-400 font-mono">[00:01:14] Pewawancara:</span> "Menurut Kakak, faktor apa yang paling membuat mahasiswa tertarik membeli kopi di sekitar kampus?"</p>
+    <p><span class="text-emerald-400 font-mono">[00:01:28] Narasumber:</span> "Pertama pasti harga ramah kantong mahasiswa, kedua tempatnya nyaman buat ngerjain tugas dan Wi-Fi kencang."</p>
+    <p class="text-[11px] text-slate-400 pt-1">* Cuplikan transkrip yang telah diperiksa dan disetujui oleh ${u}.</p></div>`;
+  if (item.category === "Desain Konten Sederhana") return `<div class="grid grid-cols-3 gap-3 text-center">
+    <div class="p-3 rounded-xl bg-gradient-to-br from-brand-600 to-indigo-700"><span class="text-[10px] uppercase bg-white/20 px-2 py-0.5 rounded-full">Slide 1 • Cover</span><p class="font-display font-bold text-sm mt-2">PROMO AKHIR BULAN MAHASISWA</p><p class="text-[10px] text-brand-100 mt-1">Hemat 25% Tunjukkan KTM</p></div>
+    <div class="p-3 rounded-xl bg-gradient-to-br from-sky-600 to-brand-700"><span class="text-[10px] uppercase bg-white/20 px-2 py-0.5 rounded-full">Slide 2 • Menu</span><p class="font-display font-bold text-sm mt-2">PAKET KOMBO HEMAT KOS</p><p class="text-[10px] text-sky-100 mt-1">Mulai Rp15.000-an</p></div>
+    <div class="p-3 rounded-xl bg-gradient-to-br from-emerald-600 to-teal-700"><span class="text-[10px] uppercase bg-white/20 px-2 py-0.5 rounded-full">Slide 3 • CTA</span><p class="font-display font-bold text-sm mt-2">ORDER VIA QRIS / GOFOOD</p><p class="text-[10px] text-emerald-100 mt-1">Dekat Gerbang Kampus</p></div></div>`;
+  return `<div class="text-xs space-y-2"><div class="flex items-center justify-between text-cyan-300 pb-2 border-b border-slate-700 font-mono text-[11px]"><span>LOG MODERASI KOMENTAR &amp; LEADS</span><span>145 Komentar Terbalas</span></div>
+    <div class="space-y-1.5 text-[11px]">
+    <div class="p-2 rounded bg-slate-800/90"><strong class="text-slate-300">@rani_mhs:</strong> "Kak lokasi tokonya sebelah mana kampus?" → <span class="text-emerald-400">Dibalas &amp; Pin Alamat (2 mnt)</span></div>
+    <div class="p-2 rounded bg-slate-800/90"><strong class="text-slate-300">@dimas.pratama:</strong> "Bisa bayar pakai QRIS DANA/GoPay?" → <span class="text-emerald-400">Dibalas &amp; Konfirmasi (1 mnt)</span></div></div></div>`;
+}
+function openPortfolioPreview(id) {
+  const item = studentState.completedGigs.find(c => c.id === id); if (!item) return;
+  const qScore = Number(item.qualityScore || item.umkmRatingToStudent || 5).toFixed(1);
+  const stars = item.umkmRatingToStudent || Math.max(1, Math.min(5, Math.round(Number(qScore))));
+  $("prevModalTitle").textContent = item.title;
+  $("prevModalMeta").textContent = `${item.umkm} • Kategori: ${item.category} • Selesai ${item.date}`;
+  $("prevModalFileName").textContent = item.fileName;
+  $("prevModalFileInfo").textContent = `Ukuran File: ${item.fileSize} • Terverifikasi Escrow Gigs Kampus`;
+  $("prevModalReward").textContent = `${formatRupiah(item.reward)} (100% Cair)`;
+  $("prevModalVisualContent").innerHTML = buildCategoryVisualMockup(item);
+  $("prevModalStudentNote").textContent = item.studentNote || "Disubmit tepat waktu sesuai spesifikasi UMKM.";
+  $("prevModalRating").textContent = `${"★".repeat(stars)}${"☆".repeat(5 - stars)} (${qScore}/5.0)`;
+  $("prevModalQualitySummary").textContent = item.qualityBreakdown || "Dinilai berdasarkan kualitas file & kelengkapan hasil kerja.";
+  $("prevModalUmkmFeedback").textContent = `"${item.umkmReview}"`;
+  showModal("portfolioPreviewModal");
+}
+function closePortfolioPreviewModal() { hideModal("portfolioPreviewModal"); }
+function rateUmkm(id, stars) {
+  const item = studentState.completedGigs.find(c => c.id === id); if (!item) return;
+  item.studentRatingToUmkm = stars; item.ratedByStudent = true;
+  renderStudentDashboard();
+  showToast("Rating Dua Arah Tercatat", `Kamu memberi rating ${stars} bintang kepada ${item.umkm}.`);
+}
+function simulateWithdraw() {
+  if (studentState.totalEarnings <= 0) { showToast("Saldo Kosong", "Selesaikan tugas terlebih dahulu untuk menarik saldo.", "info"); return; }
+  const amount = studentState.totalEarnings; studentState.totalEarnings = 0;
+  renderStudentDashboard();
+  showToast("Pencairan E-Wallet Diproses!", `Penarikan penuh ${formatRupiah(amount)} (0% biaya admin) sedang dikirim ke GoPay/DANA terdaftar.`);
+}
+
+// ==========================================
+// 7. SENGKETA & MENU MOBILE
+// ==========================================
+function openDisputeModal() { showModal("disputeModal"); }
+function closeDisputeModal() { hideModal("disputeModal"); }
+$("disputeForm").addEventListener("submit", e => {
+  e.preventDefault(); closeDisputeModal(); e.target.reset();
+  showToast("Laporan Sengketa Diterima", "Tim Gigs Kampus membekukan sementara dana Escrow dan akan menghubungi kedua pihak via WhatsApp.");
+});
+$("mobileMenuBtn").addEventListener("click", () => $("mobileMenu").classList.toggle("hidden"));
+document.querySelectorAll(".mobile-nav-link").forEach(l => l.addEventListener("click", () => $("mobileMenu").classList.add("hidden")));
+
+// ==========================================
+// 8. INISIALISASI
+// ==========================================
+window.addEventListener("DOMContentLoaded", () => {
+  syncProfileUI(); renderGigs(); renderStudentDashboard(); updateCategoryButtons(); openLoginModal();
+});
+
+// ==========================================
+// 9. ANIMASI LOGO LOGIN (splash) — tidak mengubah fungsi login
+// ==========================================
+(function () {
+  const splash = document.getElementById("loginSplash");
+  if (!splash) return;
+  const reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const started = Date.now();
+  function closeSplash() { splash.classList.add("gk-out"); document.body.classList.add("gk-hero-go"); setTimeout(() => splash.classList.add("gk-gone"), 650); }
+  window.addEventListener("load", () => {
+    setTimeout(closeSplash, Math.max(0, (reduce ? 600 : 3000) - (Date.now() - started)));
+  });
+})();
+
+// ==========================================
+// 10. EFEK ELEGAN: navbar, scroll-reveal, pop saldo (tidak mengubah fungsi)
+// ==========================================
+(function () {
+  const header = document.querySelector("header.sticky");
+  const onScroll = () => header && header.classList.toggle("gk-scrolled", window.scrollY > 12);
+  window.addEventListener("scroll", onScroll, { passive: true }); onScroll();
+
+  // Reveal saat scroll
+  const targets = [
+    "#cari-gigs > div", "#profil-mahasiswa > div:first-child", "#profil-mahasiswa .card",
+    "#cara-kerja .text-center", "#cara-kerja .grid > div", "footer"
+  ];
+  const els = [...new Set(targets.flatMap(s => [...document.querySelectorAll(s)]))];
+  if (!("IntersectionObserver" in window) || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(en => {
+      if (!en.isIntersecting) return;
+      const el = en.target, idx = els.indexOf(el) % 4;
+      el.style.transitionDelay = (idx * 0.08) + "s";
+      el.classList.add("gk-in");
+      io.unobserve(el);
+      setTimeout(() => { el.classList.remove("gk-reveal", "gk-in"); el.style.transitionDelay = ""; }, 1100);
+    });
+  }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
+  els.forEach(el => { el.classList.add("gk-reveal"); io.observe(el); });
+
+  // Pop kecil pada saldo ketika nilainya berubah
+  ["dashboardTotalEarnings", "navBalanceDisplay"].forEach(id => {
+    const node = document.getElementById(id); if (!node) return;
+    new MutationObserver(() => { node.classList.remove("gk-bump"); void node.offsetWidth; node.classList.add("gk-bump"); })
+      .observe(node, { childList: true, characterData: true, subtree: true });
+  });
+})();
+
+// ==========================================
+// 11. DESAIN V2: auto-ke-dashboard, progress, spotlight, tilt, kata judul
+// ==========================================
+function goToDashboardTop() {
+  const s = document.getElementById("profil-mahasiswa"); if (!s) return;
+  setTimeout(() => {
+    s.scrollIntoView({ behavior: "smooth", block: "start" });
+    s.classList.add("gk-welcome");
+    setTimeout(() => s.classList.remove("gk-welcome"), 2600);
+  }, 300);
+}
+(function () {
+  const reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const fine = window.matchMedia && window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+
+  // progress bar scroll
+  const bar = document.createElement("div"); bar.id = "gkProgress"; document.body.appendChild(bar);
+  const upd = () => { const h = document.documentElement; bar.style.width = (h.scrollTop / ((h.scrollHeight - h.clientHeight) || 1) * 100) + "%"; };
+  window.addEventListener("scroll", upd, { passive: true }); upd();
+
+  // judul hero: kata muncul satu-satu
+  const h1 = document.querySelector("#beranda h1");
+  if (h1 && !reduce) {
+    let i = 0; const frag = document.createDocumentFragment();
+    const wrap = node => { const s = document.createElement("span"); s.className = "gk-w"; s.style.setProperty("--i", i++); s.appendChild(node); return s; };
+    [...h1.childNodes].forEach(n => {
+      if (n.nodeType === 3) {
+        n.textContent.split(/(\s+)/).forEach(t => {
+          if (!t) return;
+          if (/^\s+$/.test(t)) frag.appendChild(document.createTextNode(" "));
+          else frag.appendChild(wrap(document.createTextNode(t)));
+        });
+      } else frag.appendChild(wrap(n.cloneNode(true)));
+    });
+    h1.textContent = ""; h1.appendChild(frag);
+    setTimeout(() => document.body.classList.add("gk-hero-go"), 5000); // pengaman
+  }
+
+  if (!fine) return;
+  const hero = document.getElementById("beranda");
+  document.addEventListener("mousemove", e => {
+    if (hero) { const r = hero.getBoundingClientRect(); hero.style.setProperty("--hx", (e.clientX - r.left) + "px"); hero.style.setProperty("--hy", (e.clientY - r.top) + "px"); }
+    const c = e.target.closest && e.target.closest(".card,#gigsGrid>article,#cara-kerja .grid>div");
+    if (!c) return;
+    const r = c.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
+    c.style.setProperty("--mx", x + "px"); c.style.setProperty("--my", y + "px");
+    if (!reduce && c.matches("#gigsGrid>article")) {
+      c.style.transform = `perspective(900px) rotateX(${(-(y / r.height - .5) * 6).toFixed(2)}deg) rotateY(${((x / r.width - .5) * 8).toFixed(2)}deg) translateY(-6px)`;
+    }
+  });
+  document.addEventListener("mouseout", e => {
+    const c = e.target.closest && e.target.closest("#gigsGrid>article");
+    if (c && !c.contains(e.relatedTarget)) c.style.transform = "";
+  });
+})();
+</script>
+</body>
+</html>
